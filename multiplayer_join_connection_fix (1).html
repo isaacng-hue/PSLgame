@@ -1,0 +1,4269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coat &amp; Slit — PSL Manufacturing Strategy Game</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aktifo+A:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b1120;
+      --bg-panel: #111930;
+      --bg-inset: #090e1c;
+      --border-main: #243352;
+      --border-bright: #38bdf8;
+      --accent-cyan: #38bdf8;
+      --accent-amber: #fbbf24;
+      --accent-green: #34d399;
+      --accent-red: #fb7185;
+      --text-main: #f1f5f9;
+      --text-dim: #94a3b8;
+    }
+
+    body {
+      font-family: 'Aktifo A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-deep);
+      background-image: none;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .retro-font {
+      font-family: 'Aktifo A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+    }
+
+    .retro-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-main);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(2, 6, 23, 0.45), 0 1px 2px rgba(2, 6, 23, 0.35);
+    }
+
+    .retro-inset {
+      background: var(--bg-inset);
+      border: 1px solid #1e2d4a;
+      border-radius: 8px;
+    }
+
+    .retro-btn {
+      font-family: 'Aktifo A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-weight: 600;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(2, 6, 23, 0.4);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .retro-btn:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 4px 10px rgba(2, 6, 23, 0.5);
+    }
+
+    .retro-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4);
+    }
+
+    .retro-input {
+      background: #090e1c;
+      border: 1px solid #33476b;
+      border-radius: 6px;
+      color: #f8fafc;
+      font-family: 'Aktifo A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .retro-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    /* Smooth Modern Material/Flat Slider (2010-2020) */
+    input[type="range"].cs-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #33476b;
+      border: none;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].cs-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 2px solid #0b1120;
+      box-shadow: 0 2px 5px rgba(2, 6, 23, 0.6);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"].cs-slider::-webkit-slider-thumb:hover {
+      background: #7dd3fc;
+      transform: scale(1.08);
+    }
+
+    input[type="range"].cs-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 2px solid #0b1120;
+      box-shadow: 0 2px 5px rgba(2, 6, 23, 0.6);
+      cursor: pointer;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090e1c;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #33476b;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    body {
+      font-family: 'Aktifo A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-deep);
+      background-image: none;
+      color: var(--text-main);
+      overflow-x: hidden;
+    }
+
+    .retro-font {
+      font-family: 'Aktifo A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      letter-spacing: -0.01em;
+      font-weight: 700;
+    }
+
+    .retro-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-main);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    .retro-inset {
+      background: var(--bg-inset);
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+    }
+
+    .retro-btn {
+      font-family: 'Aktifo A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-weight: 600;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, filter 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+
+    .retro-btn:hover {
+      filter: brightness(0.97);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.14);
+    }
+
+    .retro-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+
+    .retro-input {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      color: #0f172a;
+      font-family: 'Aktifo A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .retro-input:focus {
+      border-color: var(--accent-cyan);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
+    }
+
+    /* Smooth Modern Material/Flat Slider (2010-2020) */
+    input[type="range"].cs-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      border: none;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].cs-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"].cs-slider::-webkit-slider-thumb:hover {
+      background: #0369a1;
+      transform: scale(1.08);
+    }
+
+    input[type="range"].cs-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0284c7;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+
+    /* Modern Interactive Tooltips (Hover + Tap/Focus) */
+    .cs-tooltip-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .cs-tooltip-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Aktifo A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+      padding: 4px 7px;
+      border-radius: 999px;
+      background: #f0f9ff;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      cursor: help;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .cs-tooltip-btn:hover,
+    .cs-tooltip-btn:focus {
+      background: #0284c7;
+      color: #ffffff;
+      outline: none;
+    }
+
+    .cs-tooltip-box {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: 250px;
+      max-width: 82vw;
+      padding: 11px 13px;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+      color: #f1f5f9;
+      font-family: 'Aktifo A', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 11.5px;
+      line-height: 1.45;
+      text-align: left;
+      z-index: 60;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.15s ease, visibility 0.15s ease;
+    }
+
+    .cs-tooltip-box.cs-tip-left {
+      left: 0;
+      transform: none;
+    }
+
+    .cs-tooltip-box.cs-tip-right {
+      left: auto;
+      right: 0;
+      transform: none;
+    }
+
+    .cs-tooltip-wrap:hover .cs-tooltip-box,
+    .cs-tooltip-wrap:focus-within .cs-tooltip-box {
+      opacity: 1;
+      visibility: visible;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Modern App Header & Live Leaderboard Bar -->
+  <header class="bg-[#0b1120]/95 backdrop-blur border-b border-[#243352] sticky top-0 z-30 shadow-sm">
+          C&amp;S
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="retro-font text-base sm:text-lg text-amber-300 tracking-wide">COAT &amp; SLIT</h1>
+            <span class="text-[10px] retro-font uppercase px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/60">
+              PSL SIM v2.5
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 hidden sm:block">
+            PRESSURE SENSITIVE LABEL GM STRATEGY • UP TO 20 TEAMS • 12 TURNS
+          </p>
+        </div>
+      </div>
+
+      <div id="headerControls" class="flex flex-wrap items-center gap-2"></div>
+    </div>
+
+    <!-- Prominent Live Standings & Probability Strip (Active During Game) -->
+    <div id="leaderboardStrip" class="hidden bg-[#0c1428] border-t-2 border-amber-400/70 shadow-inner">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap sm:flex-nowrap items-center gap-3 overflow-x-auto text-xs">
+        <div id="stripProbBadge" class="shrink-0 flex items-center gap-2 px-3 py-1.5 rounded bg-amber-400 text-[#040711] border-2 border-[#040711] shadow-[2px_2px_0_#040711]">
+          <span class="retro-font text-[10px]">EVENT ODDS:</span>
+          <span id="stripProbVal" class="retro-font text-xs font-bold">10%</span>
+        </div>
+        <div class="h-5 w-0.5 bg-[#33476b] hidden sm:block shrink-0"></div>
+        <span class="retro-font text-[11px] text-amber-300 uppercase shrink-0">LIVE RANKING:</span>
+        <div id="leaderboardChips" class="flex items-center gap-2"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Status Banner -->
+  <div id="toastBanner" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 pt-3">
+    <div id="toastInner" class="rounded px-4 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 border-2 shadow-[3px_3px_0_#040711]">
+      <span id="toastMessage"></span>
+      <button type="button" onclick="hideToast()" class="retro-font text-xs opacity-80 hover:opacity-100 px-2 py-0.5">
+        [X]
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main id="appRoot" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6"></main>
+
+  <script>
+    // =========================================================================
+    // CONSTANTS & GAME CONFIGURATION
+    // =========================================================================
+    const MAX_TEAMS = 20;
+    const TOTAL_TURNS = 12;
+    const STARTING_CASH = 10000000;        // $10,000,000 USD
+    const STARTING_MANPOWER = 200;         // 200 manpower
+    const HIRE_MANPOWER_COST = 100000;     // $100,000 one-time per hired person
+    const REDUCE_MANPOWER_COST = 50000;    // $50,000 one-time per removed person
+    const MIN_SALARY = 0;
+    const MAX_SALARY = 10000;
+    const DEFAULT_SALARY = 5000;
+    const MIN_UNIT_COST = 0.25;
+    const MAX_UNIT_COST = 3.50;
+
+    const MATERIALS = ["paper", "film", "specialty", "durables"];
+    const MATERIAL_LABELS = {
+      paper: "Paper Label",
+      film: "Film Label",
+      specialty: "Specialty Label",
+      durables: "Durables Label"
+    };
+
+    const DEFAULT_UNIT_COSTS = {
+      paper: 1.00,
+      film: 1.20,
+      specialty: 1.50,
+      durables: 2.00
+    };
+
+    // Base quality offset at $0.25 unit cost; each +$0.01 adds +1% base quality
+    const BASE_QUALITY_AT_025 = {
+      paper: -75,
+      film: -95,
+      specialty: -125,
+      durables: -175
+    };
+
+    // Maximum TOTAL production capacity per site (labels per turn across all 4 materials combined)
+    const SITES = [
+      { id: "malaysia", name: "Malaysia", maxCapacity: 15000000, defaultAssign: 30 },
+      { id: "thailand", name: "Thailand", maxCapacity: 30000000, defaultAssign: 55 },
+      { id: "indonesia", name: "Indonesia", maxCapacity: 25000000, defaultAssign: 45 },
+      { id: "vietnam", name: "Vietnam", maxCapacity: 20000000, defaultAssign: 35 },
+      { id: "philippines", name: "Philippines", maxCapacity: 10000000, defaultAssign: 15 }
+    ];
+
+    const CUSTOMER_ORDER = ["leaders", "specialist", "performance", "optimizer", "enablers"];
+
+    const CUSTOMERS = {
+      leaders: {
+        id: "leaders",
+        name: "Leaders",
+        tagline: "Premium brand owners seeking consistent supply, reliable service, and strong quality.",
+        initialShare: 80,
+        demandAt100: { paper: 800000, film: 800000, specialty: 300000, durables: 100000 },
+        dropThreshold: 5,
+        qsBrackets: [
+          { min: 0, max: 65, delta: -5 },
+          { min: 65, max: 70, delta: -3 },
+          { min: 70, max: 75, delta: -2 },
+          { min: 75, max: 80, delta: -1 },
+          { min: 80, max: 85, delta: 0 },
+          { min: 85, max: 90, delta: 1 },
+          { min: 90, max: 95, delta: 2 },
+          { min: 95, max: 101, delta: 3 }
+        ],
+        priceRefs: {
+          paper: [
+            { price: 0.9, delta: 10 }, { price: 1.0, delta: 3 }, { price: 1.1, delta: 2 },
+            { price: 1.2, delta: 1 }, { price: 1.3, delta: 0 }, { price: 1.4, delta: -1 },
+            { price: 1.5, delta: -2 }, { price: 1.6, delta: -3 }, { price: 1.8, delta: -10 }
+          ],
+          film: [
+            { price: 0.9, delta: 10 }, { price: 1.0, delta: 3 }, { price: 1.2, delta: 2 },
+            { price: 1.4, delta: 1 }, { price: 1.6, delta: 0 }, { price: 1.8, delta: -1 },
+            { price: 2.0, delta: -2 }, { price: 2.2, delta: -3 }, { price: 2.5, delta: -10 }
+          ],
+          specialty: [
+            { price: 1.2, delta: 10 }, { price: 1.3, delta: 3 }, { price: 1.6, delta: 2 },
+            { price: 1.9, delta: 1 }, { price: 2.1, delta: 0 }, { price: 2.4, delta: -1 },
+            { price: 2.7, delta: -2 }, { price: 3.0, delta: -3 }, { price: 3.4, delta: -10 }
+          ],
+          durables: [
+            { price: 1.4, delta: 10 }, { price: 1.5, delta: 3 }, { price: 2.0, delta: 2 },
+            { price: 2.5, delta: 1 }, { price: 3.0, delta: 0 }, { price: 3.5, delta: -1 },
+            { price: 4.0, delta: -2 }, { price: 4.5, delta: -3 }, { price: 4.7, delta: -5 }
+          ]
+        }
+      },
+      specialist: {
+        id: "specialist",
+        name: "Specialist",
+        tagline: "Demanding technical & high-spec buyers requiring tight quality and service tolerances.",
+        initialShare: 40,
+        demandAt100: { paper: 1000000, film: 3000000, specialty: 5000000, durables: 5000000 },
+        dropThreshold: 2,
+        qsBrackets: [
+          { min: 0, max: 85, delta: -5 },
+          { min: 85, max: 87, delta: -3 },
+          { min: 87, max: 89, delta: -2 },
+          { min: 89, max: 91, delta: -1 },
+          { min: 91, max: 93, delta: 0 },
+          { min: 93, max: 95, delta: 1 },
+          { min: 95, max: 97, delta: 2 },
+          { min: 97, max: 101, delta: 3 }
+        ],
+        priceRefs: {
+          paper: [
+            { price: 1.0, delta: 10 }, { price: 1.1, delta: 3 }, { price: 1.2, delta: 2 },
+            { price: 1.3, delta: 1 }, { price: 1.4, delta: 0 }, { price: 1.5, delta: -1 },
+            { price: 1.6, delta: -2 }, { price: 1.7, delta: -3 }, { price: 1.85, delta: -10 }
+          ],
+          film: [
+            { price: 1.3, delta: 10 }, { price: 1.4, delta: 3 }, { price: 1.6, delta: 2 },
+            { price: 1.8, delta: 1 }, { price: 2.0, delta: 0 }, { price: 2.2, delta: -1 },
+            { price: 2.4, delta: -2 }, { price: 2.6, delta: -3 }, { price: 2.75, delta: -10 }
+          ],
+          specialty: [
+            { price: 1.7, delta: 10 }, { price: 1.8, delta: 3 }, { price: 2.1, delta: 2 },
+            { price: 2.4, delta: 1 }, { price: 2.7, delta: 0 }, { price: 3.0, delta: -1 },
+            { price: 3.3, delta: -2 }, { price: 3.6, delta: -3 }, { price: 3.75, delta: -10 }
+          ],
+          durables: [
+            { price: 1.9, delta: 10 }, { price: 2.4, delta: 3 }, { price: 2.8, delta: 2 },
+            { price: 3.2, delta: 1 }, { price: 3.6, delta: 0 }, { price: 4.0, delta: -1 },
+            { price: 4.4, delta: -2 }, { price: 4.8, delta: -3 }, { price: 4.95, delta: -5 }
+          ]
+        }
+      },
+      performance: {
+        id: "performance",
+        name: "Performance",
+        tagline: "High-volume converters balancing competitive pricing with dependable fulfillment.",
+        initialShare: 65,
+        demandAt100: { paper: 10000000, film: 15000000, specialty: 6000000, durables: 3000000 },
+        dropThreshold: 5,
+        qsBrackets: [
+          { min: 0, max: 60, delta: -5 },
+          { min: 60, max: 65, delta: -3 },
+          { min: 65, max: 70, delta: -2 },
+          { min: 70, max: 75, delta: -1 },
+          { min: 75, max: 80, delta: 0 },
+          { min: 80, max: 85, delta: 1 },
+          { min: 85, max: 90, delta: 2 },
+          { min: 90, max: 101, delta: 3 }
+        ],
+        priceRefs: {
+          paper: [
+            { price: 0.9, delta: 10 }, { price: 1.0, delta: 3 }, { price: 1.1, delta: 2 },
+            { price: 1.2, delta: 1 }, { price: 1.3, delta: 0 }, { price: 1.4, delta: -1 },
+            { price: 1.5, delta: -2 }, { price: 1.6, delta: -3 }, { price: 1.8, delta: -10 }
+          ],
+          film: [
+            { price: 0.9, delta: 10 }, { price: 1.0, delta: 3 }, { price: 1.2, delta: 2 },
+            { price: 1.4, delta: 1 }, { price: 1.6, delta: 0 }, { price: 1.8, delta: -1 },
+            { price: 2.0, delta: -2 }, { price: 2.2, delta: -3 }, { price: 2.5, delta: -10 }
+          ],
+          specialty: [
+            { price: 1.2, delta: 10 }, { price: 1.3, delta: 3 }, { price: 1.6, delta: 2 },
+            { price: 1.9, delta: 1 }, { price: 2.1, delta: 0 }, { price: 2.4, delta: -1 },
+            { price: 2.7, delta: -2 }, { price: 3.0, delta: -3 }, { price: 3.4, delta: -10 }
+          ],
+          durables: [
+            { price: 1.4, delta: 10 }, { price: 1.5, delta: 3 }, { price: 2.0, delta: 2 },
+            { price: 2.5, delta: 1 }, { price: 3.0, delta: 0 }, { price: 3.5, delta: -1 },
+            { price: 4.0, delta: -2 }, { price: 4.5, delta: -3 }, { price: 4.7, delta: -5 }
+          ]
+        }
+      },
+      optimizer: {
+        id: "optimizer",
+        name: "Optimizer",
+        tagline: "Cost-focused bulk buyers consuming massive paper volumes when unit prices stay sharp.",
+        initialShare: 30,
+        demandAt100: { paper: 30000000, film: 4000000, specialty: 1000000, durables: 1000000 },
+        dropThreshold: 10,
+        qsBrackets: [
+          { min: 0, max: 40, delta: -5 },
+          { min: 40, max: 45, delta: -3 },
+          { min: 45, max: 50, delta: -2 },
+          { min: 50, max: 55, delta: -1 },
+          { min: 55, max: 60, delta: 0 },
+          { min: 60, max: 65, delta: 1 },
+          { min: 65, max: 70, delta: 2 },
+          { min: 70, max: 101, delta: 3 }
+        ],
+        priceRefs: {
+          paper: [
+            { price: 0.7, delta: 10 }, { price: 0.8, delta: 3 }, { price: 0.9, delta: 2 },
+            { price: 1.0, delta: 1 }, { price: 1.1, delta: 0 }, { price: 1.2, delta: -1 },
+            { price: 1.3, delta: -2 }, { price: 1.4, delta: -3 }, { price: 1.55, delta: -10 }
+          ],
+          film: [
+            { price: 0.9, delta: 10 }, { price: 1.1, delta: 3 }, { price: 1.2, delta: 2 },
+            { price: 1.3, delta: 1 }, { price: 1.4, delta: 0 }, { price: 1.5, delta: -1 },
+            { price: 1.6, delta: -2 }, { price: 1.7, delta: -3 }, { price: 1.85, delta: -10 }
+          ],
+          specialty: [
+            { price: 1.1, delta: 10 }, { price: 1.3, delta: 3 }, { price: 1.4, delta: 2 },
+            { price: 1.5, delta: 1 }, { price: 1.6, delta: 0 }, { price: 1.7, delta: -1 },
+            { price: 1.8, delta: -2 }, { price: 1.9, delta: -3 }, { price: 2.05, delta: -10 }
+          ],
+          durables: [
+            { price: 1.3, delta: 10 }, { price: 1.6, delta: 3 }, { price: 1.8, delta: 2 },
+            { price: 2.0, delta: 1 }, { price: 2.2, delta: 0 }, { price: 2.4, delta: -1 },
+            { price: 2.6, delta: -2 }, { price: 2.8, delta: -3 }, { price: 3.15, delta: -5 }
+          ]
+        }
+      },
+      enablers: {
+        id: "enablers",
+        name: "Enablers",
+        tagline: "Value logistics & standard label accounts buying paper and film rolls at low cost.",
+        initialShare: 50,
+        demandAt100: { paper: 10000000, film: 6000000, specialty: 0, durables: 0 },
+        dropThreshold: 10,
+        qsBrackets: [
+          { min: 0, max: 40, delta: -5 },
+          { min: 40, max: 45, delta: -3 },
+          { min: 45, max: 50, delta: -2 },
+          { min: 50, max: 55, delta: -1 },
+          { min: 55, max: 60, delta: 0 },
+          { min: 60, max: 65, delta: 1 },
+          { min: 65, max: 70, delta: 2 },
+          { min: 70, max: 101, delta: 3 }
+        ],
+        priceRefs: {
+          paper: [
+            { price: 0.7, delta: 10 }, { price: 0.8, delta: 3 }, { price: 0.9, delta: 2 },
+            { price: 1.0, delta: 1 }, { price: 1.1, delta: 0 }, { price: 1.2, delta: -1 },
+            { price: 1.3, delta: -2 }, { price: 1.4, delta: -3 }, { price: 1.55, delta: -10 }
+          ],
+          film: [
+            { price: 0.9, delta: 10 }, { price: 1.1, delta: 3 }, { price: 1.2, delta: 2 },
+            { price: 1.3, delta: 1 }, { price: 1.4, delta: 0 }, { price: 1.5, delta: -1 },
+            { price: 1.6, delta: -2 }, { price: 1.7, delta: -3 }, { price: 1.85, delta: -10 }
+          ],
+          specialty: [
+            { price: 1.1, delta: 10 }, { price: 1.3, delta: 3 }, { price: 1.4, delta: 2 },
+            { price: 1.5, delta: 1 }, { price: 1.6, delta: 0 }, { price: 1.7, delta: -1 },
+            { price: 1.8, delta: -2 }, { price: 1.9, delta: -3 }, { price: 2.05, delta: -10 }
+          ],
+          durables: [
+            { price: 1.3, delta: 10 }, { price: 1.6, delta: 3 }, { price: 1.8, delta: 2 },
+            { price: 2.0, delta: 1 }, { price: 2.2, delta: 0 }, { price: 2.4, delta: -1 },
+            { price: 2.6, delta: -2 }, { price: 2.8, delta: -3 }, { price: 3.15, delta: -5 }
+          ]
+        }
+      }
+    };
+
+    const RANDOM_EVENTS = [
+      {
+        id: "release_liner_squeeze",
+        title: "Glassine Liner Supply Squeeze",
+        effectText: "Paper & Film unit costs +$0.08/label this turn; +8% Service required for neutral service share.",
+        apply(team) {
+          team.turnModifiers.unitCostAdd.paper += 0.08;
+          team.turnModifiers.unitCostAdd.film += 0.08;
+          team.turnModifiers.serviceThresholdShift += 8;
+        }
+      },
+      {
+        id: "monsoon_freight_delay",
+        title: "Regional Monsoon & Port Congestion",
+        effectText: "Service quality threshold shifts +10% this turn; -2% share on Performance & Enablers.",
+        apply(team) {
+          team.turnModifiers.serviceThresholdShift += 10;
+          team.shares.performance = clamp(team.shares.performance - 2, 0, 100);
+          team.shares.enablers = clamp(team.shares.enablers - 2, 0, 100);
+        }
+      },
+      {
+        id: "fmcg_promo_wave",
+        title: "FMCG Seasonal Promotion Wave",
+        effectText: "+5% share boost to Leaders & Performance this turn.",
+        apply(team) {
+          team.shares.leaders = clamp(team.shares.leaders + 5, 0, 100);
+          team.shares.performance = clamp(team.shares.performance + 5, 0, 100);
+        }
+      },
+      {
+        id: "silicone_coating_breakthrough",
+        title: "Silicone Coating Line Calibration",
+        effectText: "Specialty & Durables unit costs -$0.06/label this turn; +3% share to Specialist.",
+        apply(team) {
+          team.turnModifiers.unitCostAdd.specialty -= 0.06;
+          team.turnModifiers.unitCostAdd.durables -= 0.06;
+          team.shares.specialist = clamp(team.shares.specialist + 3, 0, 100);
+        }
+      },
+      {
+        id: "solvent_price_spike",
+        title: "Specialty Adhesive & Resin Spike",
+        effectText: "Specialty +$0.12/label and Durables +$0.15/label unit cost this turn.",
+        apply(team) {
+          team.turnModifiers.unitCostAdd.specialty += 0.12;
+          team.turnModifiers.unitCostAdd.durables += 0.15;
+        }
+      },
+      {
+        id: "bulk_retail_tender",
+        title: "Regional Hypermarket Bulk Tender",
+        effectText: "+6% share boost to Optimizer & Enablers this turn.",
+        apply(team) {
+          team.shares.optimizer = clamp(team.shares.optimizer + 6, 0, 100);
+          team.shares.enablers = clamp(team.shares.enablers + 6, 0, 100);
+        }
+      }
+    ];
+
+    // =========================================================================
+    // GAME STATE & LIVE MULTI-LAPTOP LEADERBOARD CHANNEL
+    // =========================================================================
+    function generateRoomCode() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let code = "CS-";
+      for (let i = 0; i < 4; i++) {
+        code += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return code;
+    }
+
+    const gameState = {
+      phase: "setup", // "setup" | "prealloc" | "turn" | "turnSummary" | "eventSpin" | "finished"
+      turn: 1,
+      activeTeamIndex: 0,
+      activeTab: "production", // "production" | "customers" | "hr"
+      eventProb: 10,
+      eventSpinState: "ready", // "ready" | "spinning" | "resolved"
+      lastEvent: null,
+      roomCode: generateRoomCode(),
+      syncChannelName: "coat-and-slit-room",
+      draftRoster: Array.from({ length: 4 }, (_, i) => ({
+        name: i === 0 ? "Team 1" : `AI Ops ${i + 1}`,
+        isAI: i > 0
+      })),
+      teams: []
+    };
+
+    const PEER_CONFIG = {
+      debug: 1,
+      config: {
+        iceServers: [
+          { urls: "stun:stun.l.google.com:19302" },
+          { urls: "stun:stun1.l.google.com:19302" },
+          { urls: "stun:stun2.l.google.com:19302" },
+          { urls: "stun:global.stun.twilio.com:3478" }
+        ]
+      }
+    };
+
+    // Real Multi-Laptop WebRTC Multiplayer State (PeerJS)
+    const netState = {
+      role: "local", // "local" | "host" | "client"
+      peer: null,
+      hostConn: null,
+      clientConns: {},     // peerId -> DataConnection
+      peerToTeamId: {},    // peerId -> team.id
+      onlineLobbyPlayers: [], // [{ peerId, name, teamId }]
+      myTeamId: null,
+      myJoinName: "Player 1",
+      status: "offline",   // "offline" | "connecting" | "hosting" | "connected" | "error"
+      statusText: "Local Mode",
+      readyTeamIds: [],       // teamIds that have submitted current stage
+      onlineTeamIds: [],      // teamIds controlled by currently connected remote laptops
+      disconnectedTeamIds: [],// remote teamIds that temporarily dropped
+      connectTimeout: null,
+      heartbeatTimer: null,
+      joinAttemptId: 0
+    };
+
+    let broadcastCh = null;
+
+    function initBroadcastSync() {
+      try {
+        if (broadcastCh) {
+          broadcastCh.close();
+        }
+        if (typeof BroadcastChannel !== "undefined") {
+          broadcastCh = new BroadcastChannel(`coatslit_room_${gameState.roomCode}`);
+          broadcastCh.onmessage = (ev) => {
+            if (ev && ev.data && ev.data.type === "LEADERBOARD_SNAPSHOT") {
+              renderExternalStandings(ev.data.standings);
+            }
+          };
+        }
+      } catch (err) {
+        // Ignore BroadcastChannel errors in restricted iframes
+      }
+    }
+
+    function normalizeRoomCode(raw) {
+      const cleaned = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
+      if (!cleaned) return generateRoomCode();
+      if (/^[A-Z0-9]{4}$/.test(cleaned)) return `CS-${cleaned}`;
+      return cleaned;
+    }
+
+    function getPeerRoomId(code) {
+      const cleaned = normalizeRoomCode(code).replace(/[^A-Z0-9]/gi, "").toUpperCase();
+      return `coatslit-v25-room-${cleaned || "DEFAULT"}`;
+    }
+
+    function clearNetTimers() {
+      if (netState.connectTimeout) {
+        clearTimeout(netState.connectTimeout);
+        netState.connectTimeout = null;
+      }
+      if (netState.heartbeatTimer) {
+        clearInterval(netState.heartbeatTimer);
+        netState.heartbeatTimer = null;
+      }
+    }
+
+    function copyRoomCode() {
+      const code = gameState.roomCode;
+      try {
+        const temp = document.createElement("textarea");
+        temp.value = code;
+        temp.setAttribute("readonly", "");
+        temp.style.position = "absolute";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast(`Room code "${code}" copied! Share it with other laptops to join.`, "success");
+      } catch (err) {
+        showToast(`Room code: ${code}`, "info");
+      }
+    }
+
+    function resetNetPeer() {
+      clearNetTimers();
+      netState.joinAttemptId += 1;
+      try {
+        if (netState.hostConn) {
+          netState.hostConn.removeAllListeners?.();
+          netState.hostConn.close();
+        }
+        Object.values(netState.clientConns).forEach((c) => {
+          try {
+            c.removeAllListeners?.();
+            c.close();
+          } catch (e) {}
+        });
+        if (netState.peer) {
+          netState.peer.destroy();
+        }
+      } catch (e) {}
+      netState.peer = null;
+      netState.hostConn = null;
+      netState.clientConns = {};
+      netState.peerToTeamId = {};
+      netState.onlineLobbyPlayers = [];
+      netState.myTeamId = null;
+      netState.readyTeamIds = [];
+      netState.onlineTeamIds = [];
+      netState.disconnectedTeamIds = [];
+    }
+
+    function leaveOnlineRoom(reasonMessage = null, toastType = "info") {
+      resetNetPeer();
+      netState.role = "local";
+      netState.status = "offline";
+      netState.statusText = "Local Mode";
+      gameState.phase = "setup";
+      renderApp();
+      if (reasonMessage) {
+        showToast(reasonMessage, toastType);
+      } else {
+        showToast("Disconnected from online room. Switched back to Local Mode.", "info");
+      }
+    }
+
+    function handleHostIncomingMessage(conn, msg) {
+      if (!msg || typeof msg !== "object") return;
+      if (msg.type === "PONG") return;
+
+      if (msg.type === "JOIN_REQUEST") {
+        const safeName = String(msg.playerName || "Guest Team").trim().slice(0, 28) || "Guest Team";
+
+        // Allow seamless mid-game reconnection if a dropped laptop rejoins with the same company name
+        if (gameState.phase !== "setup") {
+          const reconnectTeam = gameState.teams.find(
+            (t) => !t.isAI && t.id !== netState.myTeamId &&
+              t.name.toLowerCase() === safeName.toLowerCase() &&
+              netState.disconnectedTeamIds.includes(t.id)
+          );
+          if (reconnectTeam) {
+            netState.peerToTeamId[conn.peer] = reconnectTeam.id;
+            netState.disconnectedTeamIds = netState.disconnectedTeamIds.filter((id) => id !== reconnectTeam.id);
+            if (!netState.onlineTeamIds.includes(reconnectTeam.id)) {
+              netState.onlineTeamIds.push(reconnectTeam.id);
+            }
+            const lobbyEntry = netState.onlineLobbyPlayers.find((p) => p.teamId === reconnectTeam.id);
+            if (lobbyEntry) lobbyEntry.peerId = conn.peer;
+
+            conn.send({
+              type: "JOIN_ACCEPTED",
+              teamId: reconnectTeam.id,
+              roomCode: gameState.roomCode,
+              reconnected: true
+            });
+            broadcastRoomState();
+            updateOnlineReadyBadgeInDOM();
+            showToast(`${reconnectTeam.name} reconnected to Room ${gameState.roomCode}!`, "success");
+            return;
+          }
+
+          conn.send({ type: "JOIN_REJECTED", reason: "Game is already in progress. To reconnect, use your exact previous Company Name." });
+          return;
+        }
+
+        if (netState.onlineLobbyPlayers.length >= MAX_TEAMS - 1) {
+          conn.send({ type: "JOIN_REJECTED", reason: "Room is full (20 teams max)." });
+          return;
+        }
+
+        const existing = netState.onlineLobbyPlayers.find((p) => p.peerId === conn.peer);
+        let teamId;
+        if (existing) {
+          existing.name = safeName;
+          teamId = existing.teamId;
+        } else {
+          teamId = `remote-${conn.peer.slice(-6)}-${Date.now().toString(36).slice(-3)}`;
+          netState.onlineLobbyPlayers.push({ peerId: conn.peer, name: safeName, teamId });
+        }
+        netState.peerToTeamId[conn.peer] = teamId;
+
+        conn.send({
+          type: "JOIN_ACCEPTED",
+          teamId,
+          roomCode: gameState.roomCode
+        });
+        broadcastRoomState();
+        renderApp();
+        showToast(`${safeName} joined Room ${gameState.roomCode}!`, "success");
+      } else if (msg.type === "CANCEL_SUBMIT" && (gameState.phase === "prealloc" || gameState.phase === "turn")) {
+        const teamId = netState.peerToTeamId[conn.peer];
+        if (teamId) {
+          netState.readyTeamIds = netState.readyTeamIds.filter((id) => id !== teamId);
+          broadcastRoomState();
+          updateOnlineReadyBadgeInDOM();
+        }
+      } else if (msg.type === "SUBMIT_PREALLOC" && gameState.phase === "prealloc") {
+        const teamId = netState.peerToTeamId[conn.peer];
+        const targetTeam = gameState.teams.find((t) => t.id === teamId);
+        if (targetTeam && msg.teamSnapshot) {
+          applyRemoteTeamSnapshot(targetTeam, msg.teamSnapshot);
+          if (!netState.readyTeamIds.includes(teamId)) {
+            netState.readyTeamIds.push(teamId);
+          }
+          showToast(`${targetTeam.name} locked Pre-Allocation!`, "info");
+          broadcastRoomState();
+          checkAllOnlinePreAllocReady();
+        }
+      } else if (msg.type === "SUBMIT_TURN" && gameState.phase === "turn") {
+        const teamId = netState.peerToTeamId[conn.peer];
+        const targetTeam = gameState.teams.find((t) => t.id === teamId);
+        if (targetTeam && msg.teamSnapshot) {
+          applyRemoteTeamSnapshot(targetTeam, msg.teamSnapshot);
+          if (!netState.readyTeamIds.includes(teamId)) {
+            netState.readyTeamIds.push(teamId);
+          }
+          showToast(`${targetTeam.name} submitted Turn ${gameState.turn}!`, "info");
+          broadcastRoomState();
+          checkAllOnlineTurnsReady();
+        }
+      }
+    }
+
+    function applyRemoteTeamSnapshot(targetTeam, snap) {
+      targetTeam.cash = Number(snap.cash);
+      targetTeam.manpower = Math.max(0, Math.round(Number(snap.manpower) || 0));
+      targetTeam.salary = clamp(Number(snap.salary) || 0, MIN_SALARY, MAX_SALARY);
+      if (snap.unitCosts) {
+        for (const m of MATERIALS) {
+          targetTeam.unitCosts[m] = clamp(Number(snap.unitCosts[m]) || DEFAULT_UNIT_COSTS[m], MIN_UNIT_COST, MAX_UNIT_COST);
+        }
+      }
+      if (snap.siteManpower) {
+        for (const s of SITES) {
+          targetTeam.siteManpower[s.id] = Math.max(0, Math.round(Number(snap.siteManpower[s.id]) || 0));
+        }
+      }
+      if (snap.qualityManpower) {
+        for (const cId of CUSTOMER_ORDER) {
+          targetTeam.qualityManpower[cId] = Math.max(0, Math.round(Number(snap.qualityManpower[cId]) || 0));
+        }
+      }
+      if (snap.serviceManpower) {
+        for (const cId of CUSTOMER_ORDER) {
+          targetTeam.serviceManpower[cId] = Math.max(0, Math.round(Number(snap.serviceManpower[cId]) || 0));
+        }
+      }
+      if (snap.productionPlan) {
+        for (const s of SITES) {
+          if (snap.productionPlan[s.id]) {
+            for (const m of MATERIALS) {
+              targetTeam.productionPlan[s.id][m] = clamp(Math.round(Number(snap.productionPlan[s.id][m]) || 0), 0, 100);
+            }
+            normalizeSiteProductionPlan(targetTeam, s.id);
+          }
+        }
+      }
+      if (snap.prices) {
+        for (const cId of CUSTOMER_ORDER) {
+          if (snap.prices[cId]) {
+            for (const m of MATERIALS) {
+              targetTeam.prices[cId][m] = clamp(Number(snap.prices[cId][m]) || 0, 0, 5.0);
+            }
+          }
+        }
+      }
+    }
+
+    function broadcastRoomState() {
+      if (netState.role !== "host") return;
+      const payload = {
+        type: "STATE_SYNC",
+        roomCode: gameState.roomCode,
+        phase: gameState.phase,
+        turn: gameState.turn,
+        eventProb: gameState.eventProb,
+        eventSpinState: gameState.eventSpinState,
+        lastEvent: gameState.lastEvent,
+        teams: gameState.teams,
+        readyTeamIds: [...netState.readyTeamIds],
+        onlineTeamIds: [...netState.onlineTeamIds],
+        disconnectedTeamIds: [...netState.disconnectedTeamIds],
+        lobbyPlayers: [
+          { name: netState.myJoinName || "Host GM", isHost: true },
+          ...netState.onlineLobbyPlayers.map((p) => ({ name: p.name, isHost: false }))
+        ]
+      };
+      Object.values(netState.clientConns).forEach((conn) => {
+        if (conn && conn.open) {
+          try { conn.send(payload); } catch (e) {}
+        }
+      });
+      publishLeaderboardSnapshot();
+    }
+
+    function handleClientIncomingMessage(msg) {
+      if (!msg || typeof msg !== "object") return;
+
+      if (msg.type === "PING") {
+        if (netState.hostConn && netState.hostConn.open) {
+          try { netState.hostConn.send({ type: "PONG", ts: Date.now() }); } catch (e) {}
+        }
+        return;
+      }
+
+      if (msg.type === "JOIN_REJECTED") {
+        clearNetTimers();
+        showToast(msg.reason || "Join request rejected by Host.", "error");
+        leaveOnlineRoom();
+        return;
+      }
+
+      if (msg.type === "JOIN_ACCEPTED") {
+        clearTimeout(netState.connectTimeout);
+        netState.connectTimeout = null;
+        netState.myTeamId = msg.teamId;
+        netState.status = "connected";
+        netState.statusText = `Connected (${msg.roomCode})`;
+        showToast(
+          msg.reconnected
+            ? `Reconnected to Room ${msg.roomCode}! Syncing game state...`
+            : `Joined Room ${msg.roomCode}! Waiting for Host to launch the game.`,
+          "success"
+        );
+        renderApp();
+        return;
+      }
+
+      if (msg.type === "STATE_SYNC") {
+        const prevPhase = gameState.phase;
+        const prevTurn = gameState.turn;
+        const prevSpinState = gameState.eventSpinState;
+        const myTeamSubmittedBefore = netState.readyTeamIds.includes(netState.myTeamId);
+
+        gameState.roomCode = msg.roomCode || gameState.roomCode;
+        gameState.phase = msg.phase;
+        gameState.turn = msg.turn;
+        gameState.eventProb = msg.eventProb;
+        gameState.eventSpinState = msg.eventSpinState;
+        gameState.lastEvent = msg.lastEvent;
+        netState.readyTeamIds = Array.isArray(msg.readyTeamIds) ? msg.readyTeamIds : [];
+        netState.onlineTeamIds = Array.isArray(msg.onlineTeamIds) ? msg.onlineTeamIds : [];
+        netState.disconnectedTeamIds = Array.isArray(msg.disconnectedTeamIds) ? msg.disconnectedTeamIds : [];
+        if (Array.isArray(msg.lobbyPlayers)) {
+          netState.onlineLobbyPlayers = msg.lobbyPlayers;
+        }
+
+        // Preserve client's in-progress local edits if still planning the same stage/turn and not yet submitted
+        const samePlanningStage =
+          (prevPhase === "prealloc" && msg.phase === "prealloc") ||
+          (prevPhase === "turn" && msg.phase === "turn" && prevTurn === msg.turn);
+
+        const localMyTeam = gameState.teams.find((t) => t.id === netState.myTeamId);
+        gameState.teams = Array.isArray(msg.teams) ? msg.teams : [];
+
+        const myIdx = gameState.teams.findIndex((t) => t.id === netState.myTeamId);
+        if (myIdx >= 0) {
+          gameState.activeTeamIndex = myIdx;
+        }
+
+        if (samePlanningStage && localMyTeam && !myTeamSubmittedBefore && !netState.readyTeamIds.includes(netState.myTeamId)) {
+          if (myIdx >= 0) {
+            gameState.teams[myIdx] = localMyTeam;
+          }
+          // Just update ready badge + leaderboard without disrupting active sliders
+          updateHeaderAndLeaderboard();
+          updateOnlineReadyBadgeInDOM();
+          return;
+        }
+
+        if (prevPhase !== gameState.phase || prevTurn !== gameState.turn || prevSpinState !== gameState.eventSpinState || myTeamSubmittedBefore !== netState.readyTeamIds.includes(netState.myTeamId) || gameState.phase === "setup") {
+          renderApp();
+        } else {
+          updateHeaderAndLeaderboard();
+          updateOnlineReadyBadgeInDOM();
+        }
+      }
+    }
+
+    function getRequiredHumanTeamIds() {
+      return gameState.teams
+        .filter((t) => !t.isAI && !netState.disconnectedTeamIds.includes(t.id))
+        .map((t) => t.id);
+    }
+
+    function renderOnlineTeamStatusChipsHtml() {
+      const humans = gameState.teams.filter((t) => !t.isAI);
+      return humans.map((t) => {
+        const isOffline = netState.disconnectedTeamIds.includes(t.id);
+        const isReady = netState.readyTeamIds.includes(t.id);
+        const cls = isOffline
+          ? "bg-rose-950 text-rose-300 border-rose-500/70"
+          : isReady
+            ? "bg-emerald-950 text-emerald-300 border-emerald-500/70"
+            : "bg-[#090e1c] text-slate-300 border-[#33476b]";
+        const icon = isOffline ? "OFFLINE" : isReady ? "READY" : "PLANNING";
+        return `<span class="text-[10px] font-bold px-2 py-0.5 rounded border ${cls}">${escapeHtml(t.name)}: ${icon}</span>`;
+      }).join("");
+    }
+
+    function updateOnlineReadyBadgeInDOM() {
+      const badge = document.getElementById("onlineReadyCounter");
+      if (badge) {
+        const req = getRequiredHumanTeamIds();
+        const readyCount = req.filter((id) => netState.readyTeamIds.includes(id)).length;
+        badge.textContent = `${readyCount} / ${req.length} HUMAN TEAMS READY`;
+      }
+      const chipsWrap = document.getElementById("onlineTeamStatusChips");
+      if (chipsWrap) {
+        chipsWrap.innerHTML = renderOnlineTeamStatusChipsHtml();
+      }
+    }
+
+    function unlockMyOnlineSubmission() {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team || netState.role === "local") return;
+      netState.readyTeamIds = netState.readyTeamIds.filter((id) => id !== team.id);
+      if (netState.role === "client") {
+        if (netState.hostConn && netState.hostConn.open) {
+          try { netState.hostConn.send({ type: "CANCEL_SUBMIT" }); } catch (e) {}
+        }
+      } else if (netState.role === "host") {
+        broadcastRoomState();
+      }
+      renderApp();
+      showToast("Submission unlocked. You can continue editing before submitting again.", "info");
+    }
+
+    function checkAllOnlinePreAllocReady() {
+      if (netState.role !== "host" || gameState.phase !== "prealloc") return;
+      const required = getRequiredHumanTeamIds();
+      const allReady = required.length > 0 && required.every((id) => netState.readyTeamIds.includes(id));
+      if (allReady) {
+        netState.readyTeamIds = [];
+        gameState.phase = "eventSpin";
+        gameState.eventSpinState = "ready";
+        broadcastRoomState();
+        renderApp();
+        showToast("All teams locked Pre-Allocation! Spin the Probability Counter to start Turn 1.", "success");
+      } else {
+        // Update ready banner without interrupting Host's active sliders/inputs
+        updateOnlineReadyBadgeInDOM();
+      }
+    }
+
+    function checkAllOnlineTurnsReady() {
+      if (netState.role !== "host" || gameState.phase !== "turn") return;
+      const required = getRequiredHumanTeamIds();
+      const allReady = required.length > 0 && required.every((id) => netState.readyTeamIds.includes(id));
+      if (allReady) {
+        resolveAllTeamsOnlineTurn();
+      } else {
+        // Update ready banner without interrupting Host's active sliders/inputs
+        updateOnlineReadyBadgeInDOM();
+      }
+    }
+
+    function resolveAllTeamsOnlineTurn() {
+      for (const t of gameState.teams) {
+        if (t.isAI) {
+          runSmartAIDecisions(t);
+        }
+        executeTurnForTeam(t);
+      }
+      netState.readyTeamIds = [];
+      gameState.phase = "turnSummary";
+      broadcastRoomState();
+      renderApp();
+      showToast(`Turn ${gameState.turn} resolved for all ${gameState.teams.length} teams!`, "success");
+    }
+
+    function forceResolveOnlineStage() {
+      if (netState.role !== "host") return;
+      if (gameState.phase === "prealloc") {
+        netState.readyTeamIds = [];
+        gameState.phase = "eventSpin";
+        gameState.eventSpinState = "ready";
+        broadcastRoomState();
+        renderApp();
+        showToast("Host advanced all teams to Turn 1 Probability Counter.", "warn");
+      } else if (gameState.phase === "turn") {
+        resolveAllTeamsOnlineTurn();
+        showToast(`Host force-resolved Turn ${gameState.turn} for all teams.`, "warn");
+      }
+    }
+
+    function publishLeaderboardSnapshot() {
+      const standings = getSortedTeams().map((t, idx) => ({
+        rank: idx + 1,
+        name: t.name,
+        isAI: t.isAI,
+        score: Math.round(t.score),
+        cash: Math.round(t.cash),
+        turn: gameState.turn,
+        phase: gameState.phase
+      }));
+      try {
+        localStorage.setItem(`coatslit_lb_${gameState.roomCode}`, JSON.stringify({
+          updatedAt: Date.now(),
+          standings
+        }));
+        if (broadcastCh) {
+          broadcastCh.postMessage({ type: "LEADERBOARD_SNAPSHOT", standings });
+        }
+      } catch (err) {
+        // Ignore storage errors
+      }
+    }
+
+    function renderExternalStandings(standings) {
+      const strip = document.getElementById("leaderboardStrip");
+      const chips = document.getElementById("leaderboardChips");
+      if (!strip || !chips || gameState.phase !== "setup") return;
+      if (!standings || !standings.length) return;
+      strip.classList.remove("hidden");
+      chips.innerHTML = standings.slice(0, 10).map((s) => `
+        <div class="shrink-0 px-2.5 py-1 rounded bg-[#131b31] border border-[#33476b] flex items-center gap-1.5">
+          <span class="retro-font text-amber-400">#${s.rank}</span>
+          <span class="font-semibold text-slate-100">${escapeHtml(s.name)}</span>
+          <span class="text-cyan-300 font-bold">${formatNumber(s.score)} PTS</span>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // UTILITY & MATH HELPERS
+    // =========================================================================
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function formatMoney(num) {
+      const n = Number(num) || 0;
+      const sign = n < 0 ? "-" : "";
+      return `${sign}$${Math.abs(Math.round(n)).toLocaleString("en-US")}`;
+    }
+
+    function formatNumber(num) {
+      return Math.round(Number(num) || 0).toLocaleString("en-US");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(message, type = "info") {
+      const banner = document.getElementById("toastBanner");
+      const inner = document.getElementById("toastInner");
+      const msg = document.getElementById("toastMessage");
+      if (!banner || !inner || !msg) return;
+
+      const styles = {
+        info: "bg-cyan-950/90 text-cyan-200 border-cyan-500",
+        success: "bg-emerald-950/90 text-emerald-200 border-emerald-500",
+        warn: "bg-amber-950/90 text-amber-200 border-amber-500",
+        error: "bg-rose-950/90 text-rose-200 border-rose-500"
+      };
+
+      inner.className = `rounded px-4 py-2.5 text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 border-2 shadow-[3px_3px_0_#040711] ${styles[type] || styles.info}`;
+      msg.textContent = message;
+      banner.classList.remove("hidden");
+    }
+
+    function hideToast() {
+      const banner = document.getElementById("toastBanner");
+      if (banner) banner.classList.add("hidden");
+    }
+
+    // =========================================================================
+    // SALARY, SITE CAPACITY & MANPOWER FORMULA ENGINE
+    // =========================================================================
+    function getSalaryEfficiency(salary) {
+      const s = clamp(Number(salary) || 0, MIN_SALARY, MAX_SALARY);
+      if (s <= 5000) {
+        const ratio = s / 5000;
+        const curved = Math.pow(ratio, 0.78);
+        return {
+          capacityPerPerson: Math.round(-1000000 + curved * 2000000),
+          qsSalaryBonus: Number((curved * 5.0).toFixed(2))
+        };
+      } else {
+        const extraRatio = (s - 5000) / 5000;
+        const curvedExtra = Math.pow(extraRatio, 0.55);
+        return {
+          capacityPerPerson: Math.round(1000000 + curvedExtra * 600000),
+          qsSalaryBonus: Number((5.0 + curvedExtra * 3.0).toFixed(2))
+        };
+      }
+    }
+
+    // Active total production capacity at a site (capped at site's hard maximum: 15M/30M/25M/20M/10M)
+    function getSiteMaxCapacity(team, siteId) {
+      const siteDef = SITES.find((s) => s.id === siteId);
+      if (!siteDef) return 0;
+      const assigned = Math.max(0, Number(team.siteManpower[siteId]) || 0);
+      const { capacityPerPerson } = getSalaryEfficiency(team.salary);
+      const rawCap = assigned * capacityPerPerson;
+      return clamp(rawCap, 0, siteDef.maxCapacity);
+    }
+
+    // Total % utilized at a site across Paper + Film + Specialty + Durables (strictly <= 100%)
+    function getSiteTotalPct(team, siteId) {
+      const plan = team.productionPlan[siteId];
+      if (!plan) return 0;
+      let sum = 0;
+      for (const m of MATERIALS) {
+        sum += clamp(Number(plan[m]) || 0, 0, 100);
+      }
+      return Math.round(sum);
+    }
+
+    function normalizeSiteProductionPlan(team, siteId) {
+      const plan = team.productionPlan[siteId];
+      if (!plan) return;
+      let total = 0;
+      for (const m of MATERIALS) {
+        plan[m] = clamp(Math.round(Number(plan[m]) || 0), 0, 100);
+        total += plan[m];
+      }
+      if (total > 100) {
+        const scale = 100 / total;
+        let running = 0;
+        for (let i = 0; i < MATERIALS.length; i++) {
+          const m = MATERIALS[i];
+          if (i === MATERIALS.length - 1) {
+            plan[m] = Math.max(0, 100 - running);
+          } else {
+            plan[m] = Math.floor(plan[m] * scale);
+            running += plan[m];
+          }
+        }
+      }
+    }
+
+    function getTotalAllocatedManpower(team) {
+      let siteSum = 0;
+      for (const s of SITES) {
+        siteSum += Math.max(0, Number(team.siteManpower[s.id]) || 0);
+      }
+      let qualSum = 0;
+      let servSum = 0;
+      for (const cId of CUSTOMER_ORDER) {
+        qualSum += Math.max(0, Number(team.qualityManpower[cId]) || 0);
+        servSum += Math.max(0, Number(team.serviceManpower[cId]) || 0);
+      }
+      return {
+        siteSum,
+        qualSum,
+        servSum,
+        totalAllocated: siteSum + qualSum + servSum
+      };
+    }
+
+    function getUnassignedManpower(team) {
+      const { totalAllocated } = getTotalAllocatedManpower(team);
+      return team.manpower - totalAllocated;
+    }
+
+    function calcManpowerQSContribution(peopleCount, salary) {
+      const n = Math.max(0, Number(peopleCount) || 0);
+      if (n === 0) return 0;
+      const { qsSalaryBonus } = getSalaryEfficiency(salary);
+      const salaryRatio = qsSalaryBonus / 5.0; // 0.0 at $0, 1.0 at $5,000, 1.6 at $10,000
+      if (salaryRatio <= 0) return 0;
+      // Steeper diminishing returns (~3x+ manpower needed) capped at +51% so baseline 40% cannot exceed 91%
+      const contrib = 51 * (1 - Math.exp(-(0.08 / 3.0) * n * salaryRatio));
+      return Number(contrib.toFixed(2));
+    }
+
+    function getMaterialBaseQualityModifier(team, material) {
+      const unitCost = Math.max(MIN_UNIT_COST, Number(team.unitCosts[material]) || MIN_UNIT_COST);
+      const deltaCents = (unitCost - MIN_UNIT_COST) * 100;
+      const baseAt025 = BASE_QUALITY_AT_025[material];
+      return Number((baseAt025 + deltaCents).toFixed(1));
+    }
+
+    function getEffectiveUnitCost(team, material) {
+      const base = Math.max(MIN_UNIT_COST, Number(team.unitCosts[material]) || MIN_UNIT_COST);
+      const extra = Number(team.turnModifiers.unitCostAdd[material]) || 0;
+      return Math.max(0.05, Number((base + extra).toFixed(2)));
+    }
+
+    function getCustomerEffectiveQuality(team, custId) {
+      const cust = CUSTOMERS[custId];
+      let weightedMatMod = 0;
+      let totalWeight = 0;
+      for (const m of MATERIALS) {
+        const d = cust.demandAt100[m] || 0;
+        if (d > 0) {
+          weightedMatMod += getMaterialBaseQualityModifier(team, m) * d;
+          totalWeight += d;
+        }
+      }
+      const avgMatMod = totalWeight > 0 ? weightedMatMod / totalWeight : 0;
+      const mpContrib = calcManpowerQSContribution(team.qualityManpower[custId], team.salary);
+      const rawQ = 40 + avgMatMod * 0.35 + mpContrib;
+      return clamp(Number(rawQ.toFixed(1)), 0, 100);
+    }
+
+    function getCustomerEffectiveService(team, custId) {
+      const mpContrib = calcManpowerQSContribution(team.serviceManpower[custId], team.salary);
+      const shift = Number(team.turnModifiers.serviceThresholdShift) || 0;
+      const rawS = 40 + mpContrib - shift * 0.5;
+      return clamp(Number(rawS.toFixed(1)), 0, 100);
+    }
+
+    function getQSBracketDelta(brackets, value) {
+      for (const b of brackets) {
+        if (value >= b.min && value < b.max) {
+          return b.delta;
+        }
+      }
+      return 0;
+    }
+
+    // Returns the minimum Quality/Service % required to maintain 0% share gain/loss
+    function getNeutralQSThreshold(custId) {
+      const cust = CUSTOMERS[custId];
+      if (!cust) return 0;
+      const neutral = cust.qsBrackets.find((b) => b.delta === 0);
+      return neutral ? neutral.min : 0;
+    }
+
+    // Returns the neutral (0% share gain/loss) price threshold for a customer & material
+    function getNeutralPriceThreshold(custId, material) {
+      const cust = CUSTOMERS[custId];
+      if (!cust || !cust.priceRefs[material]) return 0;
+      const neutral = cust.priceRefs[material].find((r) => r.delta === 0);
+      return neutral ? neutral.price : 0;
+    }
+
+    // Calculates exact minimum manpower needed to reach the 0% neutral Quality or Service level
+    function getRequiredManpowerForQS(team, custId, type) {
+      const cust = CUSTOMERS[custId];
+      const target = getNeutralQSThreshold(custId);
+      const { qsSalaryBonus } = getSalaryEfficiency(team.salary);
+      const salaryRatio = qsSalaryBonus / 5.0;
+      const maxMpContrib = salaryRatio > 0 ? 51 : 0;
+
+      if (type === "quality") {
+        let weightedMatMod = 0;
+        let totalWeight = 0;
+        for (const m of MATERIALS) {
+          const d = cust.demandAt100[m] || 0;
+          if (d > 0) {
+            weightedMatMod += getMaterialBaseQualityModifier(team, m) * d;
+            totalWeight += d;
+          }
+        }
+        const avgMatMod = totalWeight > 0 ? weightedMatMod / totalWeight : 0;
+        const baseQ = 40 + avgMatMod * 0.35;
+        const evalQ = (n) => clamp(Number((baseQ + calcManpowerQSContribution(n, team.salary)).toFixed(1)), 0, 100);
+        const maxPossible = clamp(Number((baseQ + maxMpContrib).toFixed(1)), 0, 100);
+
+        if (evalQ(0) >= target) {
+          return { reachable: true, required: 0, target, maxPossible };
+        }
+        if (salaryRatio <= 0 || maxPossible < target) {
+          return { reachable: false, required: null, target, maxPossible };
+        }
+
+        const needed = target - baseQ;
+        const ratio = clamp(needed / 51, 0, 0.999999);
+        const rate = 0.08 / 3.0;
+        const est = Math.max(0, Math.floor(-Math.log(1 - ratio) / (rate * salaryRatio)));
+        for (let n = Math.max(0, est - 2); n <= est + 180; n++) {
+          if (evalQ(n) >= target) {
+            return { reachable: true, required: n, target, maxPossible };
+          }
+        }
+        return { reachable: false, required: null, target, maxPossible };
+      } else {
+        const shift = Number(team.turnModifiers.serviceThresholdShift) || 0;
+        const baseS = 40 - shift * 0.5;
+        const evalS = (n) => clamp(Number((baseS + calcManpowerQSContribution(n, team.salary)).toFixed(1)), 0, 100);
+        const maxPossible = clamp(Number((baseS + maxMpContrib).toFixed(1)), 0, 100);
+
+        if (evalS(0) >= target) {
+          return { reachable: true, required: 0, target, maxPossible };
+        }
+        if (salaryRatio <= 0 || maxPossible < target) {
+          return { reachable: false, required: null, target, maxPossible };
+        }
+
+        const needed = target - baseS;
+        const ratio = clamp(needed / 51, 0, 0.999999);
+        const rate = 0.08 / 3.0;
+        const est = Math.max(0, Math.floor(-Math.log(1 - ratio) / (rate * salaryRatio)));
+        for (let n = Math.max(0, est - 2); n <= est + 180; n++) {
+          if (evalS(n) >= target) {
+            return { reachable: true, required: n, target, maxPossible };
+          }
+        }
+        return { reachable: false, required: null, target, maxPossible };
+      }
+    }
+
+    function buildQSTooltipHtml(team, custId, type) {
+      const info = getRequiredManpowerForQS(team, custId, type);
+      const currentAssigned = type === "quality"
+        ? (team.qualityManpower[custId] || 0)
+        : (team.serviceManpower[custId] || 0);
+      const label = type === "quality" ? "Quality" : "Service";
+      const hint = type === "quality"
+        ? "Raise salary or material unit costs to reach this level."
+        : "Raise salary to reach this level.";
+
+      if (info.reachable) {
+        const diff = info.required - currentAssigned;
+        const statusLine = diff <= 0
+          ? `<span class="text-emerald-400 font-bold">Met (${formatNumber(currentAssigned)} assigned)</span>`
+          : `<span class="text-amber-300 font-bold">Need +${formatNumber(diff)} more staff</span>`;
+        return `
+          <div class="retro-font text-[10px] text-amber-300 mb-1">0% NEUTRAL ${label.toUpperCase()}</div>
+          <div>Min ${label} for 0% share: <strong class="text-cyan-300">&ge; ${info.target}%</strong></div>
+          <div>Manpower needed: <strong class="text-white">${formatNumber(info.required)} staff</strong></div>
+          <div class="mt-1 pt-1 border-t border-slate-700 text-[10px]">${statusLine} (at ${formatMoney(team.salary)} salary)</div>
+        `;
+      }
+
+      return `
+        <div class="retro-font text-[10px] text-amber-300 mb-1">0% NEUTRAL ${label.toUpperCase()}</div>
+        <div>Min ${label} for 0% share: <strong class="text-cyan-300">&ge; ${info.target}%</strong></div>
+        <div class="text-rose-300 font-bold mt-1">Unreachable with staff alone (max ${info.maxPossible}%).</div>
+        <div class="text-[10px] text-slate-300 mt-1">${hint}</div>
+      `;
+    }
+
+    function buildCustomerNeutralSummaryHtml(team, custId) {
+      const cust = CUSTOMERS[custId];
+      const qInfo = getRequiredManpowerForQS(team, custId, "quality");
+      const sInfo = getRequiredManpowerForQS(team, custId, "service");
+      const activeMats = MATERIALS.filter((m) => cust.demandAt100[m] > 0);
+
+      const qStaffTxt = qInfo.reachable
+        ? `<strong class="text-white">${formatNumber(qInfo.required)} staff</strong>`
+        : `<strong class="text-rose-300">Max ${qInfo.maxPossible}%</strong>`;
+      const sStaffTxt = sInfo.reachable
+        ? `<strong class="text-white">${formatNumber(sInfo.required)} staff</strong>`
+        : `<strong class="text-rose-300">Max ${sInfo.maxPossible}%</strong>`;
+
+      const priceRows = activeMats.map((m) => {
+        const neutralP = getNeutralPriceThreshold(custId, m);
+        return `<div class="flex justify-between"><span>${MATERIAL_LABELS[m].replace(" Label", "")}:</span><strong class="text-amber-300">&le; $${neutralP.toFixed(2)}</strong></div>`;
+      }).join("");
+
+      return `
+        <div class="retro-font text-[10px] text-amber-300 mb-1.5">${cust.name.toUpperCase()} — 0% SHARE TARGETS</div>
+        <div class="space-y-1">
+          <div class="flex justify-between gap-2"><span>Quality &ge; ${qInfo.target}%:</span>${qStaffTxt}</div>
+          <div class="flex justify-between gap-2"><span>Service &ge; ${sInfo.target}%:</span>${sStaffTxt}</div>
+        </div>
+        <div class="mt-2 pt-1.5 border-t border-slate-700 space-y-0.5">
+          <div class="text-[10px] text-cyan-300 font-bold mb-0.5">0% NEUTRAL PRICES (MAX FOR 0%):</div>
+          ${priceRows}
+        </div>
+      `;
+    }
+
+    // Linear interpolation on price reference table across $0.00 - $5.00
+    function getPriceShareDelta(custId, material, price) {
+      const refs = CUSTOMERS[custId].priceRefs[material];
+      if (!refs || !refs.length) return 0;
+      const p = clamp(Number(price) || 0, 0, 5.0);
+
+      if (p <= refs[0].price) return refs[0].delta;
+      if (p >= refs[refs.length - 1].price) return refs[refs.length - 1].delta;
+
+      for (let i = 0; i < refs.length - 1; i++) {
+        const left = refs[i];
+        const right = refs[i + 1];
+        if (p >= left.price && p <= right.price) {
+          const span = right.price - left.price;
+          if (span <= 0.0001) return right.delta;
+          const t = (p - left.price) / span;
+          return Number((left.delta + t * (right.delta - left.delta)).toFixed(2));
+        }
+      }
+      return 0;
+    }
+
+    // Each product's price individually modifies share gain/loss (SUMMED, not averaged)
+    function getCustomerProjectedShareDelta(team, custId) {
+      const cust = CUSTOMERS[custId];
+      const qVal = getCustomerEffectiveQuality(team, custId);
+      const sVal = getCustomerEffectiveService(team, custId);
+
+      const qDelta = getQSBracketDelta(cust.qsBrackets, qVal);
+      const sDelta = getQSBracketDelta(cust.qsBrackets, sVal);
+
+      // Deactivate one-time price hike, quality drop, and service drop penalties on Turn 1
+      const isFirstTurn = gameState.turn === 1;
+
+      // Instant -5% penalty if Quality or Service drops by >= dropThreshold vs previous turn (Turn 2+)
+      const prevQ = team.prevQuality[custId] ?? qVal;
+      const prevS = team.prevService[custId] ?? sVal;
+      const qDropInstant = !isFirstTurn && (prevQ - qVal) >= cust.dropThreshold ? -5 : 0;
+      const sDropInstant = !isFirstTurn && (prevS - sVal) >= cust.dropThreshold ? -5 : 0;
+
+      // Sum individual product price deltas across active materials
+      let priceDeltaSum = 0;
+      let priceHikeInstant = 0;
+
+      for (const m of MATERIALS) {
+        if (cust.demandAt100[m] > 0) {
+          const curPrice = Number(team.prices[custId][m]) || 0;
+          const prevPrice = Number(team.prevPrices[custId][m]) ?? curPrice;
+          priceDeltaSum += getPriceShareDelta(custId, m, curPrice);
+          if (!isFirstTurn && curPrice > prevPrice + 0.001) {
+            priceHikeInstant = -10;
+          }
+        }
+      }
+
+      const summedPriceDelta = Number(priceDeltaSum.toFixed(2));
+      const totalDelta = Number((qDelta + sDelta + qDropInstant + sDropInstant + summedPriceDelta + priceHikeInstant).toFixed(2));
+
+      return {
+        qVal,
+        sVal,
+        qDelta,
+        sDelta,
+        qDropInstant,
+        sDropInstant,
+        summedPriceDelta,
+        priceHikeInstant,
+        totalDelta
+      };
+    }
+
+    function getPlannedProductionByMaterial(team) {
+      const totals = { paper: 0, film: 0, specialty: 0, durables: 0 };
+      for (const s of SITES) {
+        normalizeSiteProductionPlan(team, s.id);
+        const cap = getSiteMaxCapacity(team, s.id);
+        const siteAlloc = team.productionPlan[s.id];
+        for (const m of MATERIALS) {
+          const pct = clamp(Number(siteAlloc[m]) || 0, 0, 100);
+          totals[m] += Math.round((pct / 100) * cap);
+        }
+      }
+      return totals;
+    }
+
+    function getCustomerDemand(team, custId) {
+      const shareFactor = clamp(team.shares[custId] || 0, 0, 100) / 100;
+      const base = CUSTOMERS[custId].demandAt100;
+      const out = {};
+      for (const m of MATERIALS) {
+        out[m] = Math.round((base[m] || 0) * shareFactor);
+      }
+      return out;
+    }
+
+    function getTotalMarketDemand(team) {
+      const sum = { paper: 0, film: 0, specialty: 0, durables: 0 };
+      for (const cId of CUSTOMER_ORDER) {
+        const d = getCustomerDemand(team, cId);
+        for (const m of MATERIALS) {
+          sum[m] += d[m];
+        }
+      }
+      return sum;
+    }
+
+    function estimateTurnFinancials(team) {
+      const produced = getPlannedProductionByMaterial(team);
+      const demand = getTotalMarketDemand(team);
+      const manpowerTurnCost = team.manpower * (Number(team.salary) || 0);
+
+      let productionCost = 0;
+      let expectedRevenue = 0;
+
+      for (const m of MATERIALS) {
+        const unitCost = getEffectiveUnitCost(team, m);
+        productionCost += produced[m] * unitCost;
+      }
+
+      // Sequential consumption preview matching turn execution
+      const remainingStock = { ...produced };
+      for (const cId of CUSTOMER_ORDER) {
+        const shareFactor = clamp(team.shares[cId] || 0, 0, 100) / 100;
+        const base = CUSTOMERS[cId].demandAt100;
+        for (const m of MATERIALS) {
+          const custWant = Math.round((base[m] || 0) * shareFactor);
+          const fulfilled = Math.min(custWant, remainingStock[m]);
+          remainingStock[m] -= fulfilled;
+          expectedRevenue += fulfilled * (Number(team.prices[cId][m]) || 0);
+        }
+      }
+
+      const estimatedProfit = expectedRevenue - productionCost - manpowerTurnCost;
+      return {
+        produced,
+        demand,
+        productionCost,
+        manpowerTurnCost,
+        expectedRevenue,
+        estimatedProfit
+      };
+    }
+
+    function getSortedTeams() {
+      return [...gameState.teams].sort((a, b) => b.score - a.score || b.cash - a.cash);
+    }
+
+    // =========================================================================
+    // TEAM CREATION & SMART AI ENGINE
+    // =========================================================================
+    function createTeam(name, isAI = false, index = 0) {
+      const siteManpower = {};
+      const productionPlan = {};
+      for (const s of SITES) {
+        siteManpower[s.id] = s.defaultAssign;
+        // Total starts at 70% of site capacity (30% spare capacity)
+        productionPlan[s.id] = { paper: 25, film: 25, specialty: 10, durables: 10 };
+      }
+
+      const qualityManpower = { leaders: 4, specialist: 5, performance: 3, optimizer: 1, enablers: 1 };
+      const serviceManpower = { leaders: 3, specialist: 3, performance: 2, optimizer: 1, enablers: 1 };
+
+      const prices = {};
+      const prevPrices = {};
+      for (const cId of CUSTOMER_ORDER) {
+        prices[cId] = {
+          paper: 1.25,
+          film: 1.55,
+          specialty: 2.15,
+          durables: 3.00
+        };
+        prevPrices[cId] = { ...prices[cId] };
+      }
+
+      const team = {
+        id: `team-${index + 1}`,
+        name: name || `Team ${index + 1}`,
+        isAI: Boolean(isAI),
+        cash: STARTING_CASH,
+        manpower: STARTING_MANPOWER,
+        salary: DEFAULT_SALARY,
+        unitCosts: { ...DEFAULT_UNIT_COSTS },
+        siteManpower,
+        qualityManpower,
+        serviceManpower,
+        productionPlan,
+        prices,
+        prevPrices,
+        shares: {
+          leaders: CUSTOMERS.leaders.initialShare,
+          performance: CUSTOMERS.performance.initialShare,
+          specialist: CUSTOMERS.specialist.initialShare,
+          optimizer: CUSTOMERS.optimizer.initialShare,
+          enablers: CUSTOMERS.enablers.initialShare
+        },
+        prevQuality: {},
+        prevService: {},
+        score: 0,
+        history: [],
+        turnModifiers: {
+          unitCostAdd: { paper: 0, film: 0, specialty: 0, durables: 0 },
+          serviceThresholdShift: 0
+        }
+      };
+
+      for (const cId of CUSTOMER_ORDER) {
+        team.prevQuality[cId] = getCustomerEffectiveQuality(team, cId);
+        team.prevService[cId] = getCustomerEffectiveService(team, cId);
+      }
+
+      return team;
+    }
+
+    function runSmartAIDecisions(team) {
+      // Score-first AI GM: maximize (Revenue + 10 * Profit) by sizing output strictly to demand,
+      // pricing for high-margin fulfillment without triggering price-hike penalties, and avoiding waste.
+      const turnsRemaining = Math.max(1, TOTAL_TURNS - gameState.turn + 1);
+      const isFinalStretch = turnsRemaining <= 3;
+
+      // 1. Choose salary to maximize capacity/cost ratio while protecting cash runway
+      if (team.cash > 9000000 || isFinalStretch) {
+        team.salary = 5000;
+      } else if (team.cash > 4500000) {
+        team.salary = 4600;
+      } else {
+        team.salary = 3800;
+      }
+
+      // 2. Tune unit costs to hit neutral/positive quality brackets without overpaying
+      team.unitCosts.paper = 1.00;
+      team.unitCosts.film = 1.20;
+      team.unitCosts.specialty = 1.48;
+      team.unitCosts.durables = 1.85;
+
+      // 3. Score-optimal prices (high margin on high-share segments, zero Turn 2+ hike penalties)
+      const targetPrices = {
+        leaders: { paper: 1.35, film: 1.65, specialty: 2.20, durables: 3.10 },
+        specialist: { paper: 1.45, film: 2.05, specialty: 2.85, durables: 3.70 },
+        performance: { paper: 1.35, film: 1.65, specialty: 2.20, durables: 3.10 },
+        optimizer: { paper: 1.15, film: 1.45, specialty: 1.65, durables: 2.30 },
+        enablers: { paper: 1.15, film: 1.45, specialty: 1.65, durables: 2.25 }
+      };
+
+      for (const cId of CUSTOMER_ORDER) {
+        for (const m of MATERIALS) {
+          const desired = targetPrices[cId][m];
+          const prev = team.prices[cId][m];
+          if (desired > prev && gameState.turn > 1) {
+            team.prices[cId][m] = prev;
+          } else {
+            team.prices[cId][m] = desired;
+          }
+        }
+      }
+
+      // 4. Allocate Q/S manpower by revenue-per-share weight (Specialist & Performance first)
+      const shareWeights = {
+        specialist: (team.shares.specialist || 0) * 1.4,
+        leaders: (team.shares.leaders || 0) * 1.1,
+        performance: (team.shares.performance || 0) * 1.2,
+        optimizer: (team.shares.optimizer || 0) * 0.5,
+        enablers: (team.shares.enablers || 0) * 0.4
+      };
+      const weightSum = Object.values(shareWeights).reduce((a, b) => a + b, 0) || 1;
+      const totalQSBudget = isFinalStretch ? 50 : 85;
+
+      for (const cId of CUSTOMER_ORDER) {
+        const shareAlloc = Math.round((shareWeights[cId] / weightSum) * totalQSBudget);
+        team.qualityManpower[cId] = Math.max(2, Math.round(shareAlloc * 0.55));
+        team.serviceManpower[cId] = Math.max(2, Math.round(shareAlloc * 0.45));
+      }
+
+      const qsTotal = Object.values(team.qualityManpower).reduce((a, b) => a + b, 0) +
+                      Object.values(team.serviceManpower).reduce((a, b) => a + b, 0);
+
+      // 5. Size manpower & site capacity strictly to sellable demand (avoiding unsold-label score drags)
+      const demand = getTotalMarketDemand(team);
+      const { capacityPerPerson } = getSalaryEfficiency(team.salary);
+      const capSafe = Math.max(250000, capacityPerPerson);
+
+      const totalDemandUnits = demand.paper + demand.film + demand.specialty + demand.durables;
+      const neededSitePeople = clamp(Math.ceil(totalDemandUnits / capSafe) + 4, 25, 240);
+      const targetManpower = clamp(neededSitePeople + qsTotal, 60, 380);
+
+      // Only hire if expected incremental revenue + profit score outweighs $100k hire cost
+      if (targetManpower > team.manpower) {
+        const desiredHire = targetManpower - team.manpower;
+        const cashBuffer = isFinalStretch ? 500000 : 2500000;
+        const affordableHire = Math.floor((team.cash - cashBuffer) / HIRE_MANPOWER_COST);
+        const hireCount = Math.min(desiredHire, Math.max(0, affordableHire));
+        if (hireCount > 0) {
+          team.cash -= hireCount * HIRE_MANPOWER_COST;
+          team.manpower += hireCount;
+        }
+      } else if (targetManpower < team.manpower) {
+        const desiredCut = team.manpower - targetManpower;
+        const affordableCut = Math.floor((team.cash - 1000000) / REDUCE_MANPOWER_COST);
+        const cutCount = Math.min(desiredCut, Math.max(0, affordableCut));
+        if (cutCount > 0) {
+          team.cash -= cutCount * REDUCE_MANPOWER_COST;
+          team.manpower -= cutCount;
+        }
+      }
+
+      // 6. Allocate site manpower & set per-site production % strictly to match demand
+      const totalSiteCapNeeded = Math.max(1, totalDemandUnits);
+      for (const s of SITES) {
+        const shareOfNeed = totalDemandUnits > 0 ? (totalDemandUnits / SITES.length) : (totalSiteCapNeeded / SITES.length);
+        team.siteManpower[s.id] = clamp(Math.ceil(shareOfNeed / capSafe), 5, 90);
+        const cap = getSiteMaxCapacity(team, s.id);
+        if (cap > 0) {
+          const plan = team.productionPlan[s.id];
+          let usedPct = 0;
+          for (const m of MATERIALS) {
+            const want = Math.round((demand[m] / SITES.length) * 1.02);
+            const pct = clamp(Math.round((want / cap) * 100), 0, Math.max(0, 100 - usedPct));
+            plan[m] = pct;
+            usedPct += pct;
+          }
+          normalizeSiteProductionPlan(team, s.id);
+        }
+      }
+    }
+
+    function executeTurnForTeam(team) {
+      if (!team) return;
+      const produced = getPlannedProductionByMaterial(team);
+      const manpowerTurnCost = team.manpower * (Number(team.salary) || 0);
+
+      let productionCost = 0;
+      for (const m of MATERIALS) {
+        productionCost += produced[m] * getEffectiveUnitCost(team, m);
+      }
+
+      // Deduct production cost & manpower salary from cash
+      team.cash -= (productionCost + manpowerTurnCost);
+
+      // Consume labels sequentially by customer share and generate revenue
+      const remainingStock = { ...produced };
+      let revenue = 0;
+      for (const cId of CUSTOMER_ORDER) {
+        const shareFactor = clamp(team.shares[cId] || 0, 0, 100) / 100;
+        const base = CUSTOMERS[cId].demandAt100;
+        for (const m of MATERIALS) {
+          const custWant = Math.round((base[m] || 0) * shareFactor);
+          const fulfilled = Math.min(custWant, remainingStock[m]);
+          remainingStock[m] -= fulfilled;
+          revenue += fulfilled * (Number(team.prices[cId][m]) || 0);
+        }
+      }
+
+      team.cash += revenue;
+
+      // Update customer shares and snapshot Q/S/prices for next turn
+      for (const cId of CUSTOMER_ORDER) {
+        const deltaInfo = getCustomerProjectedShareDelta(team, cId);
+        team.shares[cId] = clamp(Number(((team.shares[cId] || 0) + deltaInfo.totalDelta).toFixed(2)), 0, 100);
+        team.prevQuality[cId] = deltaInfo.qVal;
+        team.prevService[cId] = deltaInfo.sVal;
+        team.prevPrices[cId] = { ...team.prices[cId] };
+      }
+
+      const profit = revenue - productionCost - manpowerTurnCost;
+      const turnPoints = Math.round(revenue + profit * 10);
+      team.score = Math.round(team.score + turnPoints);
+
+      team.history.push({
+        turn: gameState.turn,
+        revenue: Math.round(revenue),
+        profit: Math.round(profit),
+        productionCost: Math.round(productionCost),
+        manpowerCost: Math.round(manpowerTurnCost),
+        turnPoints
+      });
+    }
+
+    function hostOnlineRoom() {
+      const nameInput = document.getElementById("onlinePlayerNameInput");
+      const codeInput = document.getElementById("roomCodeInput");
+      if (nameInput && nameInput.value.trim()) {
+        netState.myJoinName = nameInput.value.trim();
+      }
+      gameState.roomCode = normalizeRoomCode(codeInput ? codeInput.value : gameState.roomCode);
+      initBroadcastSync();
+
+      resetNetPeer();
+      const attemptId = netState.joinAttemptId;
+      netState.role = "host";
+      netState.status = "connecting";
+      netState.statusText = `Hosting ${gameState.roomCode}...`;
+      renderApp();
+
+      const roomPeerId = getPeerRoomId(gameState.roomCode);
+      const peer = new Peer(roomPeerId, PEER_CONFIG);
+      netState.peer = peer;
+
+      netState.connectTimeout = setTimeout(() => {
+        if (attemptId !== netState.joinAttemptId) return;
+        if (netState.role === "host" && netState.status === "connecting") {
+          leaveOnlineRoom(`Timed out opening Host room ${gameState.roomCode}. Try NEW code or check network.`, "error");
+        }
+      }, 12000);
+
+      peer.on("open", () => {
+        if (attemptId !== netState.joinAttemptId) return;
+        clearTimeout(netState.connectTimeout);
+        netState.connectTimeout = null;
+        netState.status = "hosting";
+        netState.statusText = `Host Live (${gameState.roomCode})`;
+
+        netState.heartbeatTimer = setInterval(() => {
+          Object.values(netState.clientConns).forEach((c) => {
+            if (c && c.open) {
+              try { c.send({ type: "PING", ts: Date.now() }); } catch (e) {}
+            }
+          });
+        }, 20000);
+
+        renderApp();
+        showToast(`Host room ${gameState.roomCode} is live! Share the code with other laptops.`, "success");
+      });
+
+      peer.on("connection", (conn) => {
+        if (attemptId !== netState.joinAttemptId) return;
+        netState.clientConns[conn.peer] = conn;
+
+        conn.on("data", (msg) => {
+          if (attemptId !== netState.joinAttemptId) return;
+          handleHostIncomingMessage(conn, msg);
+        });
+
+        conn.on("close", () => {
+          delete netState.clientConns[conn.peer];
+          const teamId = netState.peerToTeamId[conn.peer];
+          delete netState.peerToTeamId[conn.peer];
+          if (gameState.phase === "setup") {
+            netState.onlineLobbyPlayers = netState.onlineLobbyPlayers.filter((p) => p.peerId !== conn.peer);
+            renderApp();
+          } else if (teamId) {
+            netState.onlineTeamIds = netState.onlineTeamIds.filter((id) => id !== teamId);
+            if (!netState.disconnectedTeamIds.includes(teamId)) {
+              netState.disconnectedTeamIds.push(teamId);
+            }
+            broadcastRoomState();
+            updateOnlineReadyBadgeInDOM();
+            showToast("A remote laptop disconnected (can rejoin with same Company Name).", "warn");
+          }
+        });
+
+        conn.on("error", () => {
+          delete netState.clientConns[conn.peer];
+        });
+      });
+
+      peer.on("error", (err) => {
+        if (attemptId !== netState.joinAttemptId) return;
+        const errType = err?.type || "network";
+        if (netState.status === "hosting" && (errType === "network" || errType === "disconnected" || errType === "socket-error")) {
+          showToast(`Signaling hiccup (${errType}); active P2P rooms remain connected.`, "warn");
+          return;
+        }
+        if (errType === "unavailable-id") {
+          leaveOnlineRoom(`Room code ${gameState.roomCode} is already in use. Click NEW and try again.`, "error");
+        } else {
+          leaveOnlineRoom(`Could not host room ${gameState.roomCode} (${errType}).`, "error");
+        }
+      });
+    }
+
+    function joinOnlineRoom() {
+      const nameInput = document.getElementById("onlinePlayerNameInput");
+      const codeInput = document.getElementById("roomCodeInput");
+      if (nameInput && nameInput.value.trim()) {
+        netState.myJoinName = nameInput.value.trim();
+      }
+      gameState.roomCode = normalizeRoomCode(codeInput ? codeInput.value : gameState.roomCode);
+      initBroadcastSync();
+
+      resetNetPeer();
+      const attemptId = netState.joinAttemptId;
+      netState.role = "client";
+      netState.status = "connecting";
+      netState.statusText = `Joining ${gameState.roomCode}...`;
+      renderApp();
+
+      const peer = new Peer(undefined, PEER_CONFIG);
+      netState.peer = peer;
+
+      let settledWithError = false;
+      let joinAccepted = false;
+
+      netState.connectTimeout = setTimeout(() => {
+        if (attemptId !== netState.joinAttemptId) return;
+        if (netState.role === "client" && netState.status === "connecting") {
+          leaveOnlineRoom(
+            `Could not connect to Room ${gameState.roomCode} within 12s. Verify the Host is live and the Room Code matches.`,
+            "error"
+          );
+        }
+      }, 12000);
+
+      peer.on("open", () => {
+        if (attemptId !== netState.joinAttemptId) return;
+        const hostPeerId = getPeerRoomId(gameState.roomCode);
+        const conn = peer.connect(hostPeerId, { reliable: true });
+        netState.hostConn = conn;
+
+        const sendJoin = () => {
+          if (attemptId !== netState.joinAttemptId) return;
+          try {
+            conn.send({
+              type: "JOIN_REQUEST",
+              playerName: netState.myJoinName
+            });
+          } catch (e) {}
+        };
+
+        conn.on("open", () => {
+          if (attemptId !== netState.joinAttemptId) return;
+          sendJoin();
+        });
+
+        conn.on("data", (msg) => {
+          if (attemptId !== netState.joinAttemptId) return;
+          if (msg && msg.type === "JOIN_ACCEPTED") {
+            joinAccepted = true;
+          }
+          handleClientIncomingMessage(msg);
+        });
+
+        conn.on("close", () => {
+          if (attemptId !== netState.joinAttemptId || settledWithError) return;
+          if (netState.role === "client") {
+            const msg = joinAccepted
+              ? "Disconnected from Host room. You can rejoin with the same Room Code & Company Name."
+              : `Connection to Room ${gameState.roomCode} closed before joining. Check that the Host room is still open.`;
+            leaveOnlineRoom(msg, "warn");
+          }
+        });
+
+        conn.on("error", (err) => {
+          if (attemptId !== netState.joinAttemptId || settledWithError) return;
+          settledWithError = true;
+          leaveOnlineRoom(`Could not reach Host: ${err?.message || "Check Room Code"}`, "error");
+        });
+      });
+
+      peer.on("error", (err) => {
+        if (attemptId !== netState.joinAttemptId || settledWithError) return;
+        const errType = err?.type || "network";
+
+        // Transient signaling disconnects while already connected shouldn't kick the player to local mode
+        if (joinAccepted && (errType === "network" || errType === "disconnected" || errType === "socket-error")) {
+          showToast(`Temporary signaling drop (${errType}). Gameplay link stays active.`, "warn");
+          return;
+        }
+
+        settledWithError = true;
+        if (errType === "peer-unavailable") {
+          leaveOnlineRoom(`Room ${gameState.roomCode} was not found. Ask the Host to click HOST ROOM first.`, "error");
+        } else {
+          leaveOnlineRoom(`Connection error (${errType}). Verify the Host has opened room ${gameState.roomCode}.`, "error");
+        }
+      });
+    }
+
+    function spinRandomEventForTurn() {
+      const roll = Math.random() * 100;
+      const rollInt = Math.floor(roll);
+      if (roll < gameState.eventProb) {
+        const ev = RANDOM_EVENTS[Math.floor(Math.random() * RANDOM_EVENTS.length)];
+        gameState.lastEvent = {
+          triggered: true,
+          probUsed: gameState.eventProb,
+          roll: rollInt,
+          nextProb: 10,
+          title: ev.title,
+          effectText: ev.effectText
+        };
+        for (const t of gameState.teams) {
+          t.turnModifiers = {
+            unitCostAdd: { paper: 0, film: 0, specialty: 0, durables: 0 },
+            serviceThresholdShift: 0
+          };
+          ev.apply(t);
+        }
+        gameState.eventProb = 10;
+      } else {
+        const nextP = Math.min(100, gameState.eventProb + 15);
+        gameState.lastEvent = {
+          triggered: false,
+          probUsed: gameState.eventProb,
+          roll: rollInt,
+          nextProb: nextP,
+          title: "No Random Disruption This Turn",
+          effectText: `Probability counter increases from ${gameState.eventProb}% to ${nextP}% for next turn.`
+        };
+        for (const t of gameState.teams) {
+          t.turnModifiers = {
+            unitCostAdd: { paper: 0, film: 0, specialty: 0, durables: 0 },
+            serviceThresholdShift: 0
+          };
+        }
+        gameState.eventProb = nextP;
+      }
+    }
+
+    // =========================================================================
+    // SETUP & NAVIGATION ACTIONS
+    // =========================================================================
+    function applyPreset(mode) {
+      const countInput = document.getElementById("setupTeamCount");
+      let count = 4;
+      if (mode === "solo") count = 4;
+      else if (mode === "four_human") count = 4;
+      else if (mode === "twenty_teams") count = 20;
+
+      if (countInput) countInput.value = count;
+
+      const draft = [];
+      for (let i = 0; i < count; i++) {
+        const isAI = mode === "solo" ? i > 0 : (mode === "twenty_teams" ? i > 3 : false);
+        draft.push({
+          name: isAI ? `AI Ops ${i + 1}` : `Team ${i + 1}`,
+          isAI
+        });
+      }
+      gameState.draftRoster = draft;
+      renderSetupRosterRows(draft);
+    }
+
+    function readDraftRosterFromDOM() {
+      const rows = document.querySelectorAll("[data-roster-row]");
+      if (!rows.length) return gameState.draftRoster;
+      const list = [];
+      rows.forEach((row, idx) => {
+        const nameEl = row.querySelector("[data-roster-name]");
+        const aiEl = row.querySelector("[data-roster-ai]");
+        list.push({
+          name: nameEl ? nameEl.value.trim() || `Team ${idx + 1}` : `Team ${idx + 1}`,
+          isAI: aiEl ? aiEl.checked : false
+        });
+      });
+      gameState.draftRoster = list;
+      return list;
+    }
+
+    function syncRosterCount() {
+      const countInput = document.getElementById("setupTeamCount");
+      if (!countInput) return;
+      const desired = clamp(parseInt(countInput.value, 10) || 1, 1, MAX_TEAMS);
+      countInput.value = desired;
+
+      const current = readDraftRosterFromDOM();
+      const next = [];
+      for (let i = 0; i < desired; i++) {
+        if (current[i]) {
+          next.push(current[i]);
+        } else {
+          next.push({ name: `Team ${i + 1}`, isAI: i > 0 && desired > 1 });
+        }
+      }
+      gameState.draftRoster = next;
+      renderSetupRosterRows(next);
+    }
+
+    function startNewGame() {
+      const roster = readDraftRosterFromDOM();
+      const roomInput = document.getElementById("roomCodeInput");
+      if (roomInput && roomInput.value.trim()) {
+        gameState.roomCode = normalizeRoomCode(roomInput.value);
+      }
+      initBroadcastSync();
+
+      if (netState.role === "host") {
+        // Build online teams: Host's human team + all connected remote laptops + any AI teams from roster
+        const hostNameInput = document.getElementById("onlinePlayerNameInput");
+        const hostCompanyName = (hostNameInput && hostNameInput.value.trim()) ? hostNameInput.value.trim() : (netState.myJoinName || "Host GM");
+        netState.myJoinName = hostCompanyName;
+
+        const teams = [];
+        const hostTeam = createTeam(hostCompanyName, false, 0);
+        hostTeam.id = "host-team-1";
+        netState.myTeamId = hostTeam.id;
+        teams.push(hostTeam);
+
+        netState.onlineTeamIds = [];
+        netState.disconnectedTeamIds = [];
+        netState.onlineLobbyPlayers.forEach((p) => {
+          const remoteTeam = createTeam(p.name, false, teams.length);
+          remoteTeam.id = p.teamId;
+          teams.push(remoteTeam);
+          netState.onlineTeamIds.push(p.teamId);
+        });
+
+        // Add any AI teams configured in the roster (up to 20 total)
+        const aiRows = roster.filter((r) => r.isAI);
+        for (const aiRow of aiRows) {
+          if (teams.length >= MAX_TEAMS) break;
+          const aiTeam = createTeam(aiRow.name, true, teams.length);
+          teams.push(aiTeam);
+        }
+
+        gameState.teams = teams;
+        gameState.turn = 1;
+        gameState.eventProb = 10;
+        gameState.lastEvent = null;
+        gameState.activeTab = "production";
+        gameState.phase = "prealloc";
+        gameState.activeTeamIndex = 0;
+        netState.readyTeamIds = [];
+
+        broadcastRoomState();
+        renderApp();
+        showToast(`Online game launched with ${teams.length} teams (${1 + netState.onlineTeamIds.length} human laptops)!`, "success");
+        return;
+      }
+
+      const count = roster.length || 1;
+      gameState.teams = roster.slice(0, MAX_TEAMS).map((r, i) => createTeam(r.name, r.isAI, i));
+      gameState.turn = 1;
+      gameState.eventProb = 10;
+      gameState.lastEvent = null;
+      gameState.activeTab = "production";
+
+      const firstHumanIdx = gameState.teams.findIndex((t) => !t.isAI);
+      if (firstHumanIdx >= 0) {
+        gameState.phase = "prealloc";
+        gameState.activeTeamIndex = firstHumanIdx;
+      } else {
+        gameState.phase = "eventSpin";
+        gameState.eventSpinState = "ready";
+        gameState.activeTeamIndex = 0;
+      }
+
+      publishLeaderboardSnapshot();
+      renderApp();
+      showToast(`Game started with ${count} ${count === 1 ? "team" : "teams"} in Room ${gameState.roomCode}.`, "success");
+    }
+
+    function finishPreAllocForActiveTeam() {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team) return;
+
+      const unassigned = getUnassignedManpower(team);
+      if (unassigned < 0) {
+        showToast(`Over-allocated by ${formatNumber(Math.abs(unassigned))} manpower. Reduce assignment or hire more staff first.`, "error");
+        return;
+      }
+
+      // Online Multi-Laptop Simultaneous Pre-Allocation
+      if (netState.role === "client") {
+        if (!netState.readyTeamIds.includes(team.id)) {
+          netState.readyTeamIds.push(team.id);
+        }
+        if (netState.hostConn && netState.hostConn.open) {
+          netState.hostConn.send({ type: "SUBMIT_PREALLOC", teamSnapshot: team });
+        }
+        renderApp();
+        showToast("Pre-Allocation submitted! Waiting for other laptops to finish.", "success");
+        return;
+      }
+
+      if (netState.role === "host") {
+        if (!netState.readyTeamIds.includes(team.id)) {
+          netState.readyTeamIds.push(team.id);
+        }
+        broadcastRoomState();
+        renderApp();
+        checkAllOnlinePreAllocReady();
+        return;
+      }
+
+      for (let i = gameState.activeTeamIndex + 1; i < gameState.teams.length; i++) {
+        if (!gameState.teams[i].isAI) {
+          gameState.activeTeamIndex = i;
+          publishLeaderboardSnapshot();
+          renderApp();
+          showToast(`${team.name} locked Pre-Allocation. Now ${gameState.teams[i].name}'s turn to pre-allocate.`, "info");
+          return;
+        }
+      }
+
+      // Move to prominent Probability Counter Spinner before Turn 1 starts
+      gameState.phase = "eventSpin";
+      gameState.eventSpinState = "ready";
+      gameState.activeTeamIndex = 0;
+      publishLeaderboardSnapshot();
+      renderApp();
+      showToast("Pre-Allocation complete! Spin the Probability Counter to begin Turn 1.", "success");
+    }
+
+    function endCurrentTeamTurn() {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team) return;
+
+      const unassigned = getUnassignedManpower(team);
+      if (unassigned < 0) {
+        showToast(`Cannot end turn: ${formatNumber(Math.abs(unassigned))} excess manpower assigned.`, "error");
+        return;
+      }
+
+      // Online Multi-Laptop Simultaneous Turn Submission
+      if (netState.role === "client") {
+        if (!netState.readyTeamIds.includes(team.id)) {
+          netState.readyTeamIds.push(team.id);
+        }
+        if (netState.hostConn && netState.hostConn.open) {
+          netState.hostConn.send({ type: "SUBMIT_TURN", teamSnapshot: team });
+        }
+        renderApp();
+        showToast(`Turn ${gameState.turn} submitted! Waiting for other laptops...`, "success");
+        return;
+      }
+
+      if (netState.role === "host") {
+        if (!netState.readyTeamIds.includes(team.id)) {
+          netState.readyTeamIds.push(team.id);
+        }
+        broadcastRoomState();
+        renderApp();
+        checkAllOnlineTurnsReady();
+        return;
+      }
+
+      executeTurnForTeam(team);
+      publishLeaderboardSnapshot();
+      advanceAfterTeamTurnEnd();
+    }
+
+    function advanceAfterTeamTurnEnd() {
+      let nextIdx = gameState.activeTeamIndex + 1;
+
+      while (nextIdx < gameState.teams.length && gameState.teams[nextIdx].isAI) {
+        runSmartAIDecisions(gameState.teams[nextIdx]);
+        executeTurnForTeam(gameState.teams[nextIdx]);
+        nextIdx += 1;
+      }
+
+      if (nextIdx < gameState.teams.length) {
+        gameState.activeTeamIndex = nextIdx;
+        publishLeaderboardSnapshot();
+        renderApp();
+        showToast(`Turn settled. Now ${gameState.teams[nextIdx].name}'s planning turn.`, "info");
+        return;
+      }
+
+      // All teams finished this turn -> show prominent End-of-Turn Ranking screen
+      gameState.phase = "turnSummary";
+      publishLeaderboardSnapshot();
+      renderApp();
+      showToast(`Turn ${gameState.turn} complete! Review the current standings.`, "success");
+    }
+
+    function proceedFromTurnSummary() {
+      if (netState.role === "client") return;
+      if (gameState.turn >= TOTAL_TURNS) {
+        gameState.phase = "finished";
+        if (netState.role === "host") broadcastRoomState();
+        else publishLeaderboardSnapshot();
+        renderApp();
+        showToast("All 12 turns complete! Final executive standings are ready.", "success");
+        return;
+      }
+
+      // Advance turn counter and show prominent Probability Counter before next turn
+      gameState.turn += 1;
+      gameState.phase = "eventSpin";
+      gameState.eventSpinState = "ready";
+      if (netState.role === "host") broadcastRoomState();
+      else publishLeaderboardSnapshot();
+      renderApp();
+    }
+
+    function triggerEventSpinAnimation() {
+      if (netState.role === "client") return;
+      if (gameState.eventSpinState !== "ready") return;
+      gameState.eventSpinState = "spinning";
+      const btn = document.getElementById("spinEventBtn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "SPINNING COUNTER...";
+      }
+
+      const rollDisplay = document.getElementById("spinRollNumber");
+      let ticks = 0;
+      const totalTicks = 14;
+      const timer = setInterval(() => {
+        ticks += 1;
+        if (rollDisplay) {
+          rollDisplay.textContent = String(Math.floor(Math.random() * 100)).padStart(2, "0");
+        }
+        if (ticks >= totalTicks) {
+          clearInterval(timer);
+          spinRandomEventForTurn();
+          gameState.eventSpinState = "resolved";
+          if (netState.role === "host") broadcastRoomState();
+          else publishLeaderboardSnapshot();
+          renderApp();
+        }
+      }, 65);
+    }
+
+    function beginTurnAfterEventSpin() {
+      if (netState.role === "client") return;
+      if (netState.role === "host") {
+        netState.readyTeamIds = [];
+        gameState.phase = "turn";
+        gameState.activeTeamIndex = 0;
+        broadcastRoomState();
+        renderApp();
+        showToast(`Turn ${gameState.turn} of ${TOTAL_TURNS} started for all connected laptops!`, "info");
+        return;
+      }
+
+      let startIdx = 0;
+      while (startIdx < gameState.teams.length && gameState.teams[startIdx].isAI) {
+        runSmartAIDecisions(gameState.teams[startIdx]);
+        executeTurnForTeam(gameState.teams[startIdx]);
+        startIdx += 1;
+      }
+
+      if (startIdx >= gameState.teams.length) {
+        // All-AI room: show turn summary after AI teams execute this turn
+        gameState.phase = "turnSummary";
+        publishLeaderboardSnapshot();
+        renderApp();
+        return;
+      }
+
+      gameState.phase = "turn";
+      gameState.activeTeamIndex = startIdx;
+      publishLeaderboardSnapshot();
+      renderApp();
+      showToast(`Turn ${gameState.turn} of ${TOTAL_TURNS} started — ${gameState.teams[startIdx].name} to plan.`, "info");
+    }
+
+    // =========================================================================
+    // LIVE MANPOWER, SALARY, COST, PRODUCTION & CUSTOMER MUTATIONS
+    // =========================================================================
+    function hireManpowerImmediate(amount) {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team) return;
+      const count = Math.max(1, parseInt(amount, 10) || 0);
+      const totalCost = count * HIRE_MANPOWER_COST;
+
+      if (team.cash < totalCost) {
+        showToast(`Insufficient cash to hire ${formatNumber(count)} manpower (needs ${formatMoney(totalCost)}).`, "error");
+        return;
+      }
+
+      team.cash -= totalCost;
+      team.manpower += count;
+      refreshActiveViewInPlace();
+      publishLeaderboardSnapshot();
+      showToast(`Hired ${formatNumber(count)} manpower for ${formatMoney(totalCost)}.`, "success");
+    }
+
+    function reduceManpowerImmediate(amount) {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team) return;
+      const count = Math.max(1, parseInt(amount, 10) || 0);
+      const unassigned = getUnassignedManpower(team);
+      const maxRemovable = Math.max(0, Math.min(team.manpower, unassigned));
+
+      if (count > maxRemovable) {
+        showToast(`Can remove up to ${formatNumber(maxRemovable)} unassigned manpower right now (unassign staff first if needed).`, "warn");
+        return;
+      }
+
+      const severanceCost = count * REDUCE_MANPOWER_COST;
+      if (team.cash < severanceCost) {
+        showToast(`Insufficient cash for severance cost (${formatMoney(severanceCost)}).`, "error");
+        return;
+      }
+
+      team.cash -= severanceCost;
+      team.manpower -= count;
+      refreshActiveViewInPlace();
+      publishLeaderboardSnapshot();
+      showToast(`Reduced ${formatNumber(count)} manpower (severance: ${formatMoney(severanceCost)}).`, "info");
+    }
+
+    function setSalaryValue(val) {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team) return;
+      team.salary = clamp(Number(val) || 0, MIN_SALARY, MAX_SALARY);
+      refreshActiveViewInPlace();
+    }
+
+    // Smoothly updates material unit cost from either slider or typed input without re-rendering the DOM
+    function setUnitCostValue(material, val, source = "slider") {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team || !MATERIALS.includes(material)) return;
+      const parsed = parseFloat(val);
+      if (Number.isNaN(parsed)) return;
+
+      const clamped = clamp(Number(parsed.toFixed(2)), MIN_UNIT_COST, MAX_UNIT_COST);
+      team.unitCosts[material] = clamped;
+
+      if (source !== "slider") {
+        const slider = document.getElementById(`unitCostSlider_${material}`);
+        if (slider) slider.value = clamped;
+      }
+      if (source !== "input") {
+        const numInput = document.getElementById(`unitCostInput_${material}`);
+        if (numInput) numInput.value = clamped.toFixed(2);
+      }
+
+      updateLiveFinancialPreview(team);
+    }
+
+    function setSiteManpowerValue(siteId, val) {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team) return;
+      team.siteManpower[siteId] = Math.max(0, parseInt(val, 10) || 0);
+      refreshActiveViewInPlace();
+    }
+
+    function setCustomerQSManpower(pool, custId, val) {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team || !CUSTOMERS[custId]) return;
+      const count = Math.max(0, parseInt(val, 10) || 0);
+      if (pool === "quality") {
+        team.qualityManpower[custId] = count;
+      } else if (pool === "service") {
+        team.serviceManpower[custId] = count;
+      }
+      refreshActiveViewInPlace();
+    }
+
+    function distributeEvenly(pool, totalToDistribute) {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team) return;
+      const amt = Math.max(0, parseInt(totalToDistribute, 10) || 0);
+
+      if (pool === "quality" || pool === "service") {
+        const targetObj = pool === "quality" ? team.qualityManpower : team.serviceManpower;
+        const base = Math.floor(amt / CUSTOMER_ORDER.length);
+        let rem = amt % CUSTOMER_ORDER.length;
+        for (const cId of CUSTOMER_ORDER) {
+          targetObj[cId] = base + (rem > 0 ? 1 : 0);
+          if (rem > 0) rem -= 1;
+        }
+      } else if (pool === "sites") {
+        const base = Math.floor(amt / SITES.length);
+        let rem = amt % SITES.length;
+        for (const s of SITES) {
+          team.siteManpower[s.id] = base + (rem > 0 ? 1 : 0);
+          if (rem > 0) rem -= 1;
+        }
+      }
+      refreshActiveViewInPlace();
+      showToast(`Distributed ${formatNumber(amt)} manpower evenly across ${pool}.`, "info");
+    }
+
+    // Strictly enforce sum of 4 material percentages <= 100% of site's active capacity
+    function setProductionPct(siteId, material, pctVal) {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team || !team.productionPlan[siteId]) return;
+
+      const plan = team.productionPlan[siteId];
+      let otherSum = 0;
+      for (const m of MATERIALS) {
+        if (m !== material) {
+          otherSum += clamp(Number(plan[m]) || 0, 0, 100);
+        }
+      }
+
+      const maxAllowed = Math.max(0, 100 - otherSum);
+      const clampedPct = clamp(Math.round(Number(pctVal) || 0), 0, maxAllowed);
+      plan[material] = clampedPct;
+
+      // Keep the slider thumb locked at the max allowed value if user tried to drag past 100% total
+      const sliderEl = document.getElementById(`siteSlider_${siteId}_${material}`);
+      if (sliderEl && Number(sliderEl.value) !== clampedPct) {
+        sliderEl.value = clampedPct;
+      }
+
+      updateLiveFinancialPreview(team);
+    }
+
+    // Syncs both slider and typed number input cleanly without flicker
+    function setCustomerPrice(custId, material, priceVal, source = "slider") {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team || !team.prices[custId]) return;
+      const parsed = parseFloat(priceVal);
+      if (Number.isNaN(parsed)) return;
+
+      const clamped = clamp(Number(parsed.toFixed(2)), 0, 5.0);
+      team.prices[custId][material] = clamped;
+
+      if (source !== "slider") {
+        const slider = document.getElementById(`custPriceSlider_${custId}_${material}`);
+        if (slider) slider.value = clamped;
+      }
+      if (source !== "input") {
+        const numInput = document.getElementById(`custPriceInput_${custId}_${material}`);
+        if (numInput) numInput.value = clamped.toFixed(2);
+      }
+
+      updateLiveFinancialPreview(team);
+    }
+
+    function refreshActiveViewInPlace() {
+      const team = gameState.teams[gameState.activeTeamIndex];
+      if (!team) return;
+      updateHeaderAndLeaderboard();
+      if (gameState.phase === "prealloc") {
+        const root = document.getElementById("appRoot");
+        if (root) root.innerHTML = renderPreAllocView(team);
+      } else if (gameState.phase === "turn") {
+        const root = document.getElementById("appRoot");
+        if (root) root.innerHTML = renderTurnView(team);
+      }
+    }
+
+    function updateLiveFinancialPreview(team) {
+      updateHeaderAndLeaderboard();
+      const fin = estimateTurnFinancials(team);
+
+      const estProdEl = document.getElementById("liveEstProdCost");
+      const estRevEl = document.getElementById("liveEstRevenue");
+      const estProfitEl = document.getElementById("liveEstProfit");
+      const estScoreEl = document.getElementById("liveEstScore");
+
+      if (estProdEl) estProdEl.textContent = formatMoney(fin.productionCost);
+      if (estRevEl) estRevEl.textContent = formatMoney(fin.expectedRevenue);
+      if (estProfitEl) {
+        estProfitEl.textContent = formatMoney(fin.estimatedProfit);
+        estProfitEl.className = `text-base sm:text-lg font-bold mt-0.5 ${fin.estimatedProfit >= 0 ? "text-emerald-400" : "text-rose-400"}`;
+      }
+      if (estScoreEl) {
+        const pts = Math.round(fin.expectedRevenue + fin.estimatedProfit * 10);
+        estScoreEl.textContent = `${formatNumber(pts)} PTS`;
+      }
+
+      // Update site unit outputs & total capacity utilization bar smoothly
+      for (const s of SITES) {
+        const cap = getSiteMaxCapacity(team, s.id);
+        let siteUsedUnits = 0;
+        let siteUsedPct = 0;
+
+        for (const m of MATERIALS) {
+          const pct = clamp(Number(team.productionPlan[s.id][m]) || 0, 0, 100);
+          const units = Math.round((pct / 100) * cap);
+          siteUsedUnits += units;
+          siteUsedPct += pct;
+          const uLabel = document.getElementById(`siteUnits_${s.id}_${m}`);
+          const pLabel = document.getElementById(`sitePct_${s.id}_${m}`);
+          if (uLabel) uLabel.textContent = `${formatNumber(units)} lbl`;
+          if (pLabel) pLabel.textContent = `${pct}%`;
+        }
+
+        const spareUnits = Math.max(0, cap - siteUsedUnits);
+        const sparePct = Math.max(0, 100 - siteUsedPct);
+        const utilBar = document.getElementById(`siteUtilBar_${s.id}`);
+        const utilText = document.getElementById(`siteUtilText_${s.id}`);
+        if (utilBar) {
+          utilBar.style.width = `${clamp(siteUsedPct, 0, 100)}%`;
+          utilBar.className = `h-full transition-all duration-150 ${siteUsedPct >= 100 ? "bg-amber-400" : "bg-cyan-400"}`;
+        }
+        if (utilText) {
+          utilText.textContent = `USED: ${formatNumber(siteUsedUnits)} (${siteUsedPct}%) • SPARE: ${formatNumber(spareUnits)} (${sparePct}%)`;
+        }
+      }
+
+      for (const m of MATERIALS) {
+        const balEl = document.getElementById(`matBalance_${m}`);
+        const prodEl = document.getElementById(`matProduced_${m}`);
+        const demEl = document.getElementById(`matDemand_${m}`);
+        const supplyCostEl = document.getElementById(`matSupplyUnitCost_${m}`);
+        const effCostEl = document.getElementById(`matUnitCostEff_${m}`);
+        const qModEl = document.getElementById(`matUnitCostQMod_${m}`);
+
+        const effCost = getEffectiveUnitCost(team, m);
+        const qMod = getMaterialBaseQualityModifier(team, m);
+
+        if (supplyCostEl) supplyCostEl.textContent = `$${effCost.toFixed(2)}/lbl`;
+        if (effCostEl) effCostEl.textContent = `$${effCost.toFixed(2)}`;
+        if (qModEl) {
+          qModEl.textContent = `Q ${qMod >= 0 ? "+" : ""}${qMod}%`;
+          qModEl.className = `text-[10px] font-bold px-2 py-0.5 rounded border ${
+            qMod >= 0
+              ? "bg-emerald-950 text-emerald-300 border-emerald-500"
+              : "bg-amber-950 text-amber-300 border-amber-500"
+          }`;
+        }
+
+        if (prodEl) prodEl.textContent = formatNumber(fin.produced[m]);
+        if (demEl) demEl.textContent = formatNumber(fin.demand[m]);
+        if (balEl) {
+          const diff = fin.produced[m] - fin.demand[m];
+          balEl.textContent = diff > 0 ? `+${formatNumber(diff)} UNSOLD` : diff < 0 ? `${formatNumber(diff)} SHORTFALL` : "BALANCED";
+          balEl.className = `mt-1 text-xs font-bold ${diff > 0 ? "text-amber-400" : diff < 0 ? "text-rose-400" : "text-emerald-400"}`;
+        }
+      }
+
+      // Update customer share delta badges, quality readout & individual product price deltas smoothly
+      for (const cId of CUSTOMER_ORDER) {
+        const deltaInfo = getCustomerProjectedShareDelta(team, cId);
+        const badge = document.getElementById(`custDelta_${cId}`);
+        const priceSumBadge = document.getElementById(`custPriceSum_${cId}`);
+        const custQText = document.getElementById(`custQText_${cId}`);
+        const custQualTip = document.getElementById(`custQualTip_${cId}`);
+        const custServTip = document.getElementById(`custServTip_${cId}`);
+        const custSummaryTip = document.getElementById(`custSummaryTip_${cId}`);
+        if (custQText) {
+          custQText.innerHTML = `QUALITY: <strong class="text-cyan-300">${deltaInfo.qVal}%</strong> <span class="text-slate-400">(${deltaInfo.qDelta >= 0 ? "+" : ""}${deltaInfo.qDelta}%${deltaInfo.qDropInstant < 0 ? `, ${deltaInfo.qDropInstant}% DROP` : ""})</span>`;
+        }
+        if (custQualTip) {
+          custQualTip.innerHTML = buildQSTooltipHtml(team, cId, "quality");
+        }
+        if (custServTip) {
+          custServTip.innerHTML = buildQSTooltipHtml(team, cId, "service");
+        }
+        if (custSummaryTip) {
+          custSummaryTip.innerHTML = buildCustomerNeutralSummaryHtml(team, cId);
+        }
+        if (badge) {
+          const sign = deltaInfo.totalDelta > 0 ? "+" : "";
+          badge.textContent = `${sign}${deltaInfo.totalDelta}% SHARE/TURN`;
+          badge.className = `retro-font text-[10px] px-2.5 py-1 rounded border ${
+            deltaInfo.totalDelta > 0
+              ? "bg-emerald-950 text-emerald-300 border-emerald-500"
+              : deltaInfo.totalDelta < 0
+                ? "bg-rose-950 text-rose-300 border-rose-500"
+                : "bg-slate-800 text-slate-300 border-slate-600"
+          }`;
+        }
+        if (priceSumBadge) {
+          const ps = deltaInfo.summedPriceDelta;
+          priceSumBadge.textContent = `PRICE SUM: ${ps > 0 ? "+" : ""}${ps}%${deltaInfo.priceHikeInstant < 0 ? " (-10% HIKE)" : ""}`;
+        }
+        for (const m of MATERIALS) {
+          const dLabel = document.getElementById(`custPriceDelta_${cId}_${m}`);
+          const val = Number(team.prices[cId][m]) || 0;
+          if (dLabel) {
+            const pd = getPriceShareDelta(cId, m, val);
+            dLabel.textContent = `${pd > 0 ? "+" : ""}${pd}%`;
+            dLabel.className = `font-bold ${pd > 0 ? "text-emerald-400" : pd < 0 ? "text-rose-400" : "text-slate-300"}`;
+          }
+        }
+      }
+    }
+
+    function switchPlanningTab(tabName) {
+      gameState.activeTab = tabName;
+      const tabs = ["production", "customers", "hr"];
+      for (const t of tabs) {
+        const btn = document.getElementById(`tabBtn_${t}`);
+        const panel = document.getElementById(`tabPanel_${t}`);
+        if (btn) {
+          btn.className = t === tabName
+            ? "retro-btn px-4 py-2 text-xs bg-amber-400 text-[#040711]"
+            : "retro-btn px-4 py-2 text-xs bg-[#131b31] text-slate-300 hover:text-white";
+        }
+        if (panel) {
+          panel.classList.toggle("hidden", t !== tabName);
+        }
+      }
+    }
+
+    // =========================================================================
+    // RENDERERS (HEADER, LEADERBOARD, SETUP, PRE-ALLOC, TURN, FINISHED)
+    // =========================================================================
+    function updateHeaderAndLeaderboard() {
+      const headerControls = document.getElementById("headerControls");
+      const strip = document.getElementById("leaderboardStrip");
+      const chips = document.getElementById("leaderboardChips");
+      const stripProbVal = document.getElementById("stripProbVal");
+
+      if (headerControls) {
+        const netBadge = netState.role === "host"
+          ? `<span class="retro-font text-[10px] bg-emerald-950 text-emerald-300 px-2.5 py-1.5 rounded border-2 border-emerald-400">HOST: ${escapeHtml(gameState.roomCode)} (${Object.keys(netState.clientConns).length + 1} ONLINE)</span>`
+          : netState.role === "client"
+            ? `<span class="retro-font text-[10px] bg-cyan-950 text-cyan-300 px-2.5 py-1.5 rounded border-2 border-cyan-400">JOINED: ${escapeHtml(gameState.roomCode)}</span>`
+            : `<span class="text-xs text-slate-300 bg-[#131b31] px-3 py-1.5 rounded border-2 border-[#33476b]">ROOM: <strong class="text-cyan-300">${escapeHtml(gameState.roomCode)}</strong></span>`;
+
+        if (gameState.phase === "setup") {
+          headerControls.innerHTML = netBadge;
+        } else {
+          const activeTeam = gameState.teams[gameState.activeTeamIndex];
+          headerControls.innerHTML = `
+            ${netBadge}
+            <span class="retro-font text-xs bg-amber-400 text-[#040711] px-3 py-1.5 rounded border-2 border-[#040711] shadow-[2px_2px_0_#040711]">
+              TURN ${gameState.turn}/${TOTAL_TURNS}
+            </span>
+            ${activeTeam && (gameState.phase === "turn" || gameState.phase === "prealloc") ? `
+              <span class="text-xs font-bold bg-cyan-950 text-cyan-200 px-3 py-1.5 rounded border-2 border-cyan-400">
+                GM: ${escapeHtml(activeTeam.name)}
+              </span>
+            ` : ""}
+            <span class="retro-font text-[11px] bg-amber-950 text-amber-300 px-3 py-1.5 rounded border-2 border-amber-400">
+              NEXT EVENT: ${gameState.eventProb}%
+            </span>
+            <button type="button" onclick="${netState.role === "local" ? "returnToSetupConfirm()" : "leaveOnlineRoom()"}" class="retro-btn text-[10px] bg-slate-800 text-slate-200 px-3 py-1.5">
+              ${netState.role === "local" ? "LOBBY" : "LEAVE"}
+            </button>
+          `;
+        }
+      }
+
+      if (stripProbVal) {
+        stripProbVal.textContent = `${gameState.eventProb}%`;
+      }
+
+      if (strip && chips) {
+        if (gameState.phase === "setup" || !gameState.teams.length) {
+          strip.classList.add("hidden");
+        } else {
+          strip.classList.remove("hidden");
+          const sorted = getSortedTeams();
+          chips.innerHTML = sorted.map((t, idx) => {
+            const isCurrent = gameState.phase === "turn" && gameState.teams[gameState.activeTeamIndex]?.id === t.id;
+            const rankBadgeClass = idx === 0
+              ? "bg-amber-400 text-[#040711]"
+              : idx === 1
+                ? "bg-slate-300 text-[#040711]"
+                : idx === 2
+                  ? "bg-amber-700 text-white"
+                  : "bg-[#090e1c] text-amber-300";
+            return `
+              <div class="shrink-0 px-3 py-1.5 rounded border-2 flex items-center gap-2 ${
+                isCurrent
+                  ? "bg-cyan-950 border-cyan-300 text-white shadow-[2px_2px_0_#040711]"
+                  : idx === 0
+                    ? "bg-[#1a2442] border-amber-400/80 text-white"
+                    : "bg-[#131b31] border-[#33476b] text-slate-200"
+              }">
+                <span class="retro-font text-[10px] px-1.5 py-0.5 rounded ${rankBadgeClass}">#${idx + 1}</span>
+                <span class="font-bold text-xs">${escapeHtml(t.name)}</span>
+                <span class="text-cyan-300 font-bold text-xs">${formatNumber(t.score)} PTS</span>
+                <span class="text-emerald-400 text-[11px] font-semibold hidden md:inline">• ${formatMoney(t.cash)}</span>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+    }
+
+    function returnToSetupConfirm() {
+      if (netState.role === "client") {
+        leaveOnlineRoom();
+        return;
+      }
+      gameState.phase = "setup";
+      netState.readyTeamIds = [];
+      netState.disconnectedTeamIds = [];
+      if (netState.role === "host") {
+        broadcastRoomState();
+        renderApp();
+        showToast("Returned all connected laptops to the online lobby.", "info");
+        return;
+      }
+      renderApp();
+      showToast("Returned to lobby setup.", "info");
+    }
+
+    function renderSetupView() {
+      // Guest Connecting or Waiting Lobby View when connecting/connected to a Host laptop
+      if (netState.role === "client") {
+        const isConnecting = netState.status === "connecting";
+        return `
+          <div class="max-w-2xl mx-auto space-y-6 py-6">
+            <div class="retro-card p-6 sm:p-8 border-2 ${isConnecting ? "border-amber-400" : "border-cyan-400"} space-y-5 text-center">
+              <div class="flex items-center justify-center gap-2 flex-wrap">
+                <span class="retro-font text-xs px-3 py-1 rounded ${isConnecting ? "bg-amber-400 text-[#040711]" : "bg-emerald-400 text-[#040711]"}">
+                  ${isConnecting ? `CONNECTING TO ROOM ${escapeHtml(gameState.roomCode)}...` : `CONNECTED TO ROOM ${escapeHtml(gameState.roomCode)}`}
+                </span>
+              </div>
+              <h2 class="retro-font text-xl sm:text-2xl text-amber-300">
+                ${isConnecting ? "ESTABLISHING P2P CONNECTION" : "ONLINE LOBBY — WAITING FOR HOST"}
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300">
+                ${isConnecting
+                  ? `Reaching Host for room <strong class="text-amber-300">${escapeHtml(gameState.roomCode)}</strong> as <strong class="text-cyan-300">${escapeHtml(netState.myJoinName)}</strong>...`
+                  : `You are registered as <strong class="text-cyan-300">${escapeHtml(netState.myJoinName)}</strong>. Once the Host clicks <strong>LAUNCH ONLINE GAME</strong>, your Pre-Allocation screen will open automatically!`
+                }
+              </p>
+
+              ${!isConnecting ? `
+                <div class="retro-inset p-4 text-left space-y-2">
+                  <div class="retro-font text-[11px] text-amber-300">PLAYERS IN THIS ROOM (${netState.onlineLobbyPlayers.length || 1}):</div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    ${(netState.onlineLobbyPlayers.length ? netState.onlineLobbyPlayers : [{ name: netState.myJoinName, isHost: false }]).map((p, idx) => `
+                      <div class="px-3 py-2 rounded bg-[#131b31] border border-[#33476b] flex items-center justify-between text-xs">
+                        <span class="font-bold text-white">#${idx + 1} ${escapeHtml(p.name)}</span>
+                        <span class="retro-font text-[9px] px-1.5 py-0.5 rounded ${p.isHost ? "bg-amber-400 text-[#040711]" : "bg-cyan-950 text-cyan-300 border border-cyan-500"}">
+                          ${p.isHost ? "HOST" : "LAPTOP"}
+                        </span>
+                      </div>
+                    `).join("")}
+                  </div>
+                </div>
+              ` : ""}
+
+              <button type="button" onclick="leaveOnlineRoom()" class="retro-btn px-5 py-2.5 text-xs bg-rose-500 text-white">
+                ${isConnecting ? "CANCEL CONNECTION" : "DISCONNECT & RETURN TO LOBBY"}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const initialRoster = gameState.draftRoster && gameState.draftRoster.length
+        ? gameState.draftRoster
+        : Array.from({ length: 4 }, (_, i) => ({
+            name: i === 0 ? "Team 1" : `AI Ops ${i + 1}`,
+            isAI: i > 0
+          }));
+
+      const isHostConnecting = netState.role === "host" && netState.status === "connecting";
+      const isHosting = netState.role === "host" && netState.status === "hosting";
+
+      return `
+        <div class="space-y-6">
+          <div class="retro-card p-6 border-cyan-500/60 bg-gradient-to-r from-[#111930] via-[#131e3a] to-[#0f2438]">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div class="space-y-2 max-w-2xl">
+                <h2 class="retro-font text-xl sm:text-2xl text-amber-300">GENERAL MANAGER LOBBY</h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Command your Pressure Sensitive Label (PSL) empire across 5 ASEAN plants with hard site capacity caps (15M–30M), dynamic salaries ($0–$10,000), material unit costs ($0.25+), and 5 customer segments over 12 turns.
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="applyPreset('solo')" class="retro-btn px-3 py-2 text-[11px] bg-slate-800 text-cyan-300">
+                  1 HUMAN + 3 AI
+                </button>
+                <button type="button" onclick="applyPreset('four_human')" class="retro-btn px-3 py-2 text-[11px] bg-slate-800 text-emerald-300">
+                  4 HUMAN TEAMS
+                </button>
+                <button type="button" onclick="applyPreset('twenty_teams')" class="retro-btn px-3 py-2 text-[11px] bg-amber-400 text-[#040711]">
+                  20-TEAM ARENA
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Left Column: Real Multi-Laptop WebRTC Host & Join -->
+            <div class="space-y-6">
+              <div class="retro-card p-5 space-y-4 border-2 ${isHosting ? "border-emerald-400" : "border-cyan-500/70"}">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="retro-font text-xs text-cyan-300">MULTI-LAPTOP ONLINE</h3>
+                  <span class="text-[10px] retro-font px-2 py-0.5 rounded border ${isHosting ? "bg-emerald-950 text-emerald-300 border-emerald-400" : "bg-slate-800 text-amber-300 border-amber-400/60"}">
+                    ${isHosting ? "HOST LIVE" : "WEBRTC P2P"}
+                  </span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed">
+                  <strong>Host:</strong> Click <em>HOST ROOM</em> and share the Room Code.<br />
+                  <strong>Other Laptops:</strong> Enter the same Room Code + company name and click <em>JOIN ROOM</em>.
+                </p>
+
+                <div class="space-y-2">
+                  <label for="onlinePlayerNameInput" class="block text-[11px] font-bold text-slate-300">YOUR COMPANY NAME:</label>
+                  <input
+                    id="onlinePlayerNameInput"
+                    type="text"
+                    value="${escapeHtml(netState.myJoinName)}"
+                    onchange="netState.myJoinName = this.value.trim() || 'Team 1';"
+                    class="retro-input w-full px-3 py-2 text-xs font-bold"
+                    placeholder="e.g. Apex Labels"
+                  />
+                </div>
+
+                <div class="space-y-2">
+                  <label for="roomCodeInput" class="block text-[11px] font-bold text-slate-300">ROOM CODE:</label>
+                  <div class="flex gap-2">
+                    <input
+                      id="roomCodeInput"
+                      type="text"
+                      value="${escapeHtml(gameState.roomCode)}"
+                      ${isHosting || isHostConnecting ? "readonly" : ""}
+                      onchange="gameState.roomCode = normalizeRoomCode(this.value); this.value = gameState.roomCode; initBroadcastSync();"
+                      class="retro-input flex-1 px-3 py-2 text-sm font-bold uppercase text-amber-300"
+                      placeholder="CS-XXXX"
+                    />
+                    <button type="button" onclick="copyRoomCode()" class="retro-btn px-2.5 py-2 text-[10px] bg-slate-800 text-cyan-300">
+                      COPY
+                    </button>
+                    ${!isHosting && !isHostConnecting ? `
+                      <button type="button" onclick="gameState.roomCode = generateRoomCode(); document.getElementById('roomCodeInput').value = gameState.roomCode; initBroadcastSync();" class="retro-btn px-2.5 py-2 text-[10px] bg-slate-800 text-amber-300">
+                        NEW
+                      </button>
+                    ` : ""}
+                  </div>
+                </div>
+
+                ${isHostConnecting ? `
+                  <div class="retro-inset p-3 text-center space-y-2 border-amber-400/70">
+                    <div class="retro-font text-[10px] text-amber-300">OPENING HOST ROOM ${escapeHtml(gameState.roomCode)}...</div>
+                    <button type="button" onclick="leaveOnlineRoom()" class="retro-btn px-3 py-1 text-[10px] bg-rose-500 text-white">
+                      CANCEL
+                    </button>
+                  </div>
+                ` : isHosting ? `
+                  <div class="retro-inset p-3 space-y-2 border-emerald-500/60">
+                    <div class="flex items-center justify-between text-xs">
+                      <span class="retro-font text-[10px] text-emerald-300">JOINED LAPTOPS (${netState.onlineLobbyPlayers.length})</span>
+                      <button type="button" onclick="leaveOnlineRoom()" class="text-[10px] text-rose-400 underline font-bold">Close Room</button>
+                    </div>
+                    ${netState.onlineLobbyPlayers.length === 0 ? `
+                      <div class="text-[11px] text-slate-400">Waiting for other laptops to join <strong class="text-amber-300">${escapeHtml(gameState.roomCode)}</strong>...</div>
+                    ` : `
+                      <ul class="space-y-1 text-xs">
+                        ${netState.onlineLobbyPlayers.map((p, idx) => `
+                          <li class="flex justify-between items-center bg-[#131b31] px-2.5 py-1 rounded border border-[#33476b]">
+                            <span class="font-bold text-white">${idx + 1}. ${escapeHtml(p.name)}</span>
+                            <span class="text-[10px] text-emerald-400 font-bold">READY</span>
+                          </li>
+                        `).join("")}
+                      </ul>
+                    `}
+                  </div>
+                ` : `
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="hostOnlineRoom()" class="retro-btn py-2.5 px-2 text-[11px] bg-amber-400 text-[#040711]">
+                      HOST ROOM
+                    </button>
+                    <button type="button" onclick="joinOnlineRoom()" class="retro-btn py-2.5 px-2 text-[11px] bg-cyan-400 text-[#040711]">
+                      JOIN ROOM
+                    </button>
+                  </div>
+                `}
+              </div>
+
+              <div class="retro-card p-5 space-y-3">
+                <h3 class="retro-font text-xs text-amber-300">PLANT CAPACITY CAPS</h3>
+                <ul class="text-xs text-slate-300 space-y-1.5">
+                  ${SITES.map((s) => `
+                    <li class="flex justify-between border-b border-slate-800 pb-1">
+                      <span>${s.name}</span>
+                      <strong class="text-cyan-300">${formatNumber(s.maxCapacity)} / turn</strong>
+                    </li>
+                  `).join("")}
+                </ul>
+                <div class="pt-2 text-[11px] text-slate-400 space-y-1">
+                  <div class="flex justify-between"><span>Starting Cash:</span><strong class="text-emerald-300">${formatMoney(STARTING_CASH)}</strong></div>
+                  <div class="flex justify-between"><span>Initial Manpower:</span><strong class="text-white">${formatNumber(STARTING_MANPOWER)}</strong></div>
+                  <div class="flex justify-between"><span>Hire / Reduce:</span><strong class="text-amber-300">${formatMoney(HIRE_MANPOWER_COST)} / ${formatMoney(REDUCE_MANPOWER_COST)}</strong></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 2 Columns: Team Roster -->
+            <div class="lg:col-span-2 retro-card p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 class="retro-font text-sm text-white">${isHosting ? "AI OPPONENTS &amp; LOCAL CONFIG" : "TEAM ROSTER (1–20 TEAMS)"}</h3>
+                  <p class="text-xs text-slate-400 mt-0.5">${isHosting ? "All joined laptops are added automatically as Human teams. Toggle AI rows below to add AI competitors." : "Configure human &amp; AI competitors, then launch Stage 1."}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <label for="setupTeamCount" class="text-xs font-bold text-slate-300">TEAMS:</label>
+                  <input
+                    id="setupTeamCount"
+                    type="number"
+                    min="1"
+                    max="${MAX_TEAMS}"
+                    value="${initialRoster.length}"
+                    onchange="syncRosterCount()"
+                    class="retro-input w-20 px-2.5 py-1.5 text-sm font-bold text-center"
+                  />
+                  <button type="button" onclick="syncRosterCount()" class="retro-btn px-3 py-1.5 text-[10px] bg-slate-800 text-cyan-300">
+                    SET
+                  </button>
+                </div>
+              </div>
+
+              <div id="setupRosterList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-96 overflow-y-auto pr-1"></div>
+
+              <div class="pt-3 border-t-2 border-[#243352] flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-slate-400">
+                  ${isHosting ? `Room ${escapeHtml(gameState.roomCode)}: Host + ${netState.onlineLobbyPlayers.length} joined laptop(s) + checked AI teams.` : "Stage 1 Pre-Allocation lets each human GM deploy manpower before Turn 1."}
+                </span>
+                <button type="button" onclick="startNewGame()" class="retro-btn px-6 py-2.5 text-xs bg-emerald-400 text-[#040711]">
+                  ${isHosting ? "LAUNCH ONLINE GAME >>" : "LAUNCH GAME >>"}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSetupRosterRows(rosterList) {
+      const container = document.getElementById("setupRosterList");
+      if (!container) return;
+      container.innerHTML = rosterList.map((row, idx) => `
+        <div data-roster-row class="retro-inset p-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-1 min-w-0">
+            <span class="retro-font text-[10px] text-amber-400 shrink-0">#${idx + 1}</span>
+            <input
+              data-roster-name
+              type="text"
+              value="${escapeHtml(row.name)}"
+              onchange="readDraftRosterFromDOM()"
+              class="retro-input w-full px-2 py-1 text-xs font-bold"
+              placeholder="Company ${idx + 1}"
+            />
+          </div>
+          <label class="flex items-center gap-1.5 text-[11px] font-bold text-slate-300 shrink-0 cursor-pointer">
+            <input
+              data-roster-ai
+              type="checkbox"
+              ${row.isAI ? "checked" : ""}
+              onchange="readDraftRosterFromDOM()"
+              class="accent-cyan-400 w-3.5 h-3.5"
+            />
+            AI
+          </label>
+        </div>
+      `).join("");
+    }
+
+    function renderOnlineStageBanner(team) {
+      if (netState.role === "local") return "";
+      const req = getRequiredHumanTeamIds();
+      const readyCount = req.filter((id) => netState.readyTeamIds.includes(id)).length;
+      const isMeReady = team && netState.readyTeamIds.includes(team.id);
+
+      return `
+        <div class="retro-card p-3.5 border-2 ${isMeReady ? "border-emerald-400 bg-emerald-950/30" : "border-cyan-400 bg-cyan-950/25"} space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-wrap">
+              <span class="retro-font text-[10px] px-2.5 py-1 rounded ${isMeReady ? "bg-emerald-400 text-[#040711]" : "bg-cyan-400 text-[#040711]"}">
+                ${isMeReady ? "SUBMITTED — WAITING FOR OTHERS" : "SIMULTANEOUS MULTI-LAPTOP"}
+              </span>
+              <span id="onlineReadyCounter" class="retro-font text-xs text-amber-300">
+                ${readyCount} / ${req.length} HUMAN TEAMS READY
+              </span>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              ${isMeReady ? `
+                <button type="button" onclick="unlockMyOnlineSubmission()" class="retro-btn px-3 py-1.5 text-[10px] bg-slate-800 text-cyan-300">
+                  UNLOCK TO EDIT
+                </button>
+              ` : ""}
+              ${netState.role === "host" ? `
+                <button type="button" onclick="forceResolveOnlineStage()" class="retro-btn px-3 py-1.5 text-[10px] bg-amber-400 text-[#040711]">
+                  HOST: FORCE ADVANCE &gt;&gt;
+                </button>
+              ` : ""}
+            </div>
+          </div>
+          <div id="onlineTeamStatusChips" class="flex flex-wrap items-center gap-1.5">
+            ${renderOnlineTeamStatusChipsHtml()}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPreAllocView(team) {
+      if (!team) return "";
+      const unassigned = getUnassignedManpower(team);
+      const salEff = getSalaryEfficiency(team.salary);
+      const isMeReady = netState.role !== "local" && netState.readyTeamIds.includes(team.id);
+
+      return `
+        <div class="space-y-5">
+          ${renderOnlineStageBanner(team)}
+
+          <!-- Stage 1 Header -->
+          <div class="retro-card p-5 border-2 border-amber-400 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="retro-font text-[10px] px-2.5 py-1 rounded bg-amber-400 text-[#040711]">
+                  STAGE 1: PRE-ALLOCATION
+                </span>
+                <span class="retro-font text-[10px] px-2.5 py-1 rounded bg-cyan-950 text-cyan-300 border border-cyan-500">
+                  GM: ${escapeHtml(team.name)}
+                </span>
+              </div>
+              <h2 class="retro-font text-lg sm:text-xl text-white">DEPLOY YOUR STARTING WORKFORCE</h2>
+              <p class="text-xs text-slate-300">
+                Assign your ${formatNumber(team.manpower)} manpower across the 5 ASEAN plants and Customer Quality &amp; Service teams before Turn 1 begins.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <div class="retro-inset px-4 py-2 text-right">
+                <div class="text-[10px] text-slate-400 uppercase">Cash / Unassigned</div>
+                <div class="text-sm font-bold text-emerald-300">${formatMoney(team.cash)}</div>
+                <div class="text-xs font-bold ${unassigned < 0 ? "text-rose-400" : "text-cyan-300"}">
+                  FREE STAFF: ${formatNumber(unassigned)} / ${formatNumber(team.manpower)}
+                </div>
+              </div>
+              <button
+                type="button"
+                ${isMeReady ? "disabled" : ""}
+                onclick="finishPreAllocForActiveTeam()"
+                class="retro-btn px-5 py-3 text-xs ${isMeReady ? "bg-slate-700 text-slate-300 opacity-75 cursor-not-allowed" : "bg-emerald-400 text-[#040711]"}"
+              >
+                ${isMeReady ? "LOCKED — WAITING..." : "DONE PRE-ALLOCATION >>"}
+              </button>
+            </div>
+          </div>
+
+          <!-- Manpower Pool & Salary Control -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="retro-card p-5 space-y-4">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <h3 class="retro-font text-xs text-amber-300">WORKFORCE POOL &amp; SALARY</h3>
+                <span class="text-xs font-bold text-cyan-300">
+                  TOTAL: ${formatNumber(team.manpower)} • FREE: ${formatNumber(unassigned)}
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="retro-inset p-3 space-y-2">
+                  <label for="preHireInput" class="block text-xs font-bold text-cyan-300">Add Staff (${formatMoney(HIRE_MANPOWER_COST)}/ea)</label>
+                  <div class="flex gap-2">
+                    <input id="preHireInput" type="number" min="1" value="10" class="retro-input w-full px-2.5 py-1.5 text-sm" />
+                    <button type="button" onclick="hireManpowerImmediate(document.getElementById('preHireInput').value)" class="retro-btn px-3 py-1.5 text-[10px] bg-cyan-400 text-[#040711]">
+                      ADD
+                    </button>
+                  </div>
+                </div>
+
+                <div class="retro-inset p-3 space-y-2">
+                  <label for="preCutInput" class="block text-xs font-bold text-rose-300">Remove Staff (${formatMoney(REDUCE_MANPOWER_COST)}/ea)</label>
+                  <div class="flex gap-2">
+                    <input id="preCutInput" type="number" min="1" value="10" class="retro-input w-full px-2.5 py-1.5 text-sm" />
+                    <button type="button" onclick="reduceManpowerImmediate(document.getElementById('preCutInput').value)" class="retro-btn px-3 py-1.5 text-[10px] bg-rose-500 text-white">
+                      CUT
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-1">
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <label for="preSalarySlider" class="text-slate-300">Manpower Salary ($0 – $10,000 / turn)</label>
+                  <span class="text-amber-300">${formatMoney(team.salary)} / staff</span>
+                </div>
+                <input
+                  id="preSalarySlider"
+                  type="range"
+                  min="${MIN_SALARY}"
+                  max="${MAX_SALARY}"
+                  step="100"
+                  value="${team.salary}"
+                  oninput="setSalaryValue(this.value)"
+                  class="w-full cs-slider"
+                />
+                <div class="text-xs text-slate-300 mt-2">
+                  Output/staff: <strong class="text-cyan-300">${formatNumber(salEff.capacityPerPerson)}</strong> labels/turn • Salary Q/S Bonus: <strong class="text-emerald-300">+${salEff.qsSalaryBonus}%</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 ASEAN Plant Staffing -->
+            <div class="retro-card p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="retro-font text-xs text-cyan-300">PLANT CAPACITY STAFFING</h3>
+                <button type="button" onclick="distributeEvenly('sites', Math.max(0, ${team.manpower} - 40))" class="retro-btn text-[10px] px-2.5 py-1 bg-slate-800 text-amber-300">
+                  EVEN SPLIT
+                </button>
+              </div>
+              ${SITES.map((s) => `
+                <div class="retro-inset flex items-center justify-between gap-3 p-2.5">
+                  <div>
+                    <div class="text-xs font-bold text-white">${s.name}</div>
+                    <div class="text-[11px] text-cyan-300">Active: ${formatNumber(getSiteMaxCapacity(team, s.id))} / Max ${formatNumber(s.maxCapacity)}</div>
+                  </div>
+                  <input
+                    type="number"
+                    min="0"
+                    value="${team.siteManpower[s.id] || 0}"
+                    onchange="setSiteManpowerValue('${s.id}', this.value)"
+                    class="retro-input w-24 px-2 py-1 text-sm font-bold text-right"
+                  />
+                </div>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Customer Quality & Service Pre-Allocation -->
+          <div class="retro-card p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="retro-font text-xs text-amber-300">CUSTOMER QUALITY &amp; SERVICE STAFFING (UNCAPPED)</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Hover or tap <strong>?</strong> to check the exact manpower required to hold 0% share gain/loss.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="distributeEvenly('quality', 25)" class="retro-btn text-[10px] px-3 py-1.5 bg-slate-800 text-cyan-300">
+                  EVEN QUALITY (25)
+                </button>
+                <button type="button" onclick="distributeEvenly('service', 25)" class="retro-btn text-[10px] px-3 py-1.5 bg-slate-800 text-emerald-300">
+                  EVEN SERVICE (25)
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              ${CUSTOMER_ORDER.map((cId) => {
+                const cust = CUSTOMERS[cId];
+                const qVal = getCustomerEffectiveQuality(team, cId);
+                const sVal = getCustomerEffectiveService(team, cId);
+                return `
+                  <div class="retro-inset p-3.5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="retro-font text-xs text-amber-300">${cust.name}</span>
+                      <span class="cs-tooltip-wrap">
+                        <button type="button" class="cs-tooltip-btn" aria-label="${cust.name} 0% share targets">? 0% TARGETS</button>
+                        <div class="cs-tooltip-box cs-tip-right">${buildCustomerNeutralSummaryHtml(team, cId)}</div>
+                      </span>
+                    </div>
+
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-300">Quality: <strong class="text-cyan-300">${qVal}%</strong></span>
+                        <span class="cs-tooltip-wrap">
+                          <button type="button" class="cs-tooltip-btn" aria-label="${cust.name} quality target">?</button>
+                          <div class="cs-tooltip-box cs-tip-right">${buildQSTooltipHtml(team, cId, "quality")}</div>
+                        </span>
+                      </div>
+                      <input
+                        type="number"
+                        min="0"
+                        value="${team.qualityManpower[cId] || 0}"
+                        onchange="setCustomerQSManpower('quality', '${cId}', this.value)"
+                        class="retro-input w-full px-2.5 py-1 text-sm font-bold"
+                      />
+                    </div>
+
+                    <div class="space-y-1">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-300">Service: <strong class="text-emerald-300">${sVal}%</strong></span>
+                        <span class="cs-tooltip-wrap">
+                          <button type="button" class="cs-tooltip-btn" aria-label="${cust.name} service target">?</button>
+                          <div class="cs-tooltip-box cs-tip-right">${buildQSTooltipHtml(team, cId, "service")}</div>
+                        </span>
+                      </div>
+                      <input
+                        type="number"
+                        min="0"
+                        value="${team.serviceManpower[cId] || 0}"
+                        onchange="setCustomerQSManpower('service', '${cId}', this.value)"
+                        class="retro-input w-full px-2.5 py-1 text-sm font-bold"
+                      />
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTurnView(team) {
+      const fin = estimateTurnFinancials(team);
+      const unassigned = getUnassignedManpower(team);
+      const salEff = getSalaryEfficiency(team.salary);
+      const isMeReady = netState.role !== "local" && netState.readyTeamIds.includes(team.id);
+
+      return `
+        <div class="space-y-5">
+          ${renderOnlineStageBanner(team)}
+          <!-- Prominent Active Event & Probability Counter Strip -->
+          ${gameState.lastEvent ? `
+            <div class="retro-card p-4 border-2 ${gameState.lastEvent.triggered ? "border-amber-400 bg-amber-950/35" : "border-cyan-400/70 bg-cyan-950/25"} flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="retro-font text-[10px] px-2 py-0.5 rounded ${gameState.lastEvent.triggered ? "bg-amber-400 text-[#040711]" : "bg-cyan-400 text-[#040711]"}">
+                    ${gameState.lastEvent.triggered ? "ACTIVE RANDOM EVENT" : "CLEAR MARKET CONDITIONS"}
+                  </span>
+                  <span class="text-xs font-bold text-slate-300">
+                    Turn ${gameState.turn} Roll: <strong class="text-white">${String(gameState.lastEvent.roll ?? 0).padStart(2, "0")}</strong> vs <strong class="text-amber-300">${gameState.lastEvent.probUsed}%</strong> odds
+                  </span>
+                </div>
+                <div class="retro-font text-sm sm:text-base text-white">${escapeHtml(gameState.lastEvent.title)}</div>
+                <div class="text-xs text-slate-200">${escapeHtml(gameState.lastEvent.effectText)}</div>
+              </div>
+              <div class="shrink-0 retro-inset px-4 py-2.5 border-amber-400/70 min-w-[190px]">
+                <div class="retro-font text-[10px] text-amber-300">NEXT TURN EVENT ODDS</div>
+                <div class="flex items-center justify-between gap-2 mt-1">
+                  <span class="retro-font text-lg text-white">${gameState.eventProb}%</span>
+                  <div class="flex-1 h-3 bg-[#090e1c] border border-[#33476b] rounded-sm overflow-hidden">
+                    <div class="h-full bg-amber-400" style="width: ${clamp(gameState.eventProb, 0, 100)}%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ` : ""}
+
+          <!-- Top KPI Strip -->
+          <div class="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
+            <div class="retro-card p-4">
+              <div class="text-[11px] text-slate-400 uppercase">Cash Balance</div>
+              <div class="text-base sm:text-lg font-bold text-white mt-0.5">${formatMoney(team.cash)}</div>
+              <div class="text-[11px] text-amber-300">SCORE: ${formatNumber(team.score)} PTS</div>
+            </div>
+            <div class="retro-card p-4">
+              <div class="text-[11px] text-slate-400 uppercase">Est. Prod Cost</div>
+              <div id="liveEstProdCost" class="text-base sm:text-lg font-bold text-rose-300 mt-0.5">${formatMoney(fin.productionCost)}</div>
+              <div class="text-[11px] text-slate-400">SALARY: ${formatMoney(fin.manpowerTurnCost)}</div>
+            </div>
+            <div class="retro-card p-4">
+              <div class="text-[11px] text-slate-400 uppercase">Est. Revenue</div>
+              <div id="liveEstRevenue" class="text-base sm:text-lg font-bold text-cyan-300 mt-0.5">${formatMoney(fin.expectedRevenue)}</div>
+              <div class="text-[11px] text-slate-400">$1 REV = 1 PT</div>
+            </div>
+            <div class="retro-card p-4">
+              <div class="text-[11px] text-slate-400 uppercase">Est. Turn Profit</div>
+              <div id="liveEstProfit" class="text-base sm:text-lg font-bold mt-0.5 ${fin.estimatedProfit >= 0 ? "text-emerald-400" : "text-rose-400"}">${formatMoney(fin.estimatedProfit)}</div>
+              <div class="text-[11px] text-slate-400">$1 PROFIT = 10 PTS</div>
+            </div>
+            <div class="retro-card p-4 col-span-2 lg:col-span-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] text-slate-400 uppercase">Est. Turn Points</div>
+                <div id="liveEstScore" class="text-base sm:text-lg font-bold text-amber-300 mt-0.5">
+                  ${formatNumber(Math.round(fin.expectedRevenue + fin.estimatedProfit * 10))} PTS
+                </div>
+              </div>
+              <button type="button" ${isMeReady ? "disabled" : ""} onclick="endCurrentTeamTurn()" class="retro-btn mt-2 w-full py-2 px-3 text-[11px] ${isMeReady ? "bg-slate-700 text-slate-300 opacity-75 cursor-not-allowed" : "bg-emerald-400 text-[#040711]"}">
+                ${isMeReady ? "SUBMITTED — WAITING..." : "END TURN >>"}
+              </button>
+            </div>
+          </div>
+
+          <!-- Supply vs Demand Strip -->
+          <div class="retro-card p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="retro-font text-[11px] text-cyan-300">SUPPLY VS. DEMAND MONITOR</h3>
+              <span class="text-[11px] text-slate-400">Unsold labels still deduct production cost from cash.</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              ${MATERIALS.map((m) => {
+                const diff = fin.produced[m] - fin.demand[m];
+                const uCost = getEffectiveUnitCost(team, m);
+                return `
+                  <div class="retro-inset p-3">
+                    <div class="flex items-center justify-between">
+                      <span class="text-xs font-bold text-white">${MATERIAL_LABELS[m]}</span>
+                      <span id="matSupplyUnitCost_${m}" class="text-[11px] text-amber-300">$${uCost.toFixed(2)}/lbl</span>
+                    </div>
+                    <div class="mt-1.5 flex justify-between text-xs text-slate-300">
+                      <span>PLAN: <strong id="matProduced_${m}" class="text-white">${formatNumber(fin.produced[m])}</strong></span>
+                      <span>NEED: <strong id="matDemand_${m}" class="text-cyan-300">${formatNumber(fin.demand[m])}</strong></span>
+                    </div>
+                    <div id="matBalance_${m}" class="mt-1 text-xs font-bold ${diff > 0 ? "text-amber-400" : diff < 0 ? "text-rose-400" : "text-emerald-400"}">
+                      ${diff > 0 ? `+${formatNumber(diff)} UNSOLD` : diff < 0 ? `${formatNumber(diff)} SHORTFALL` : "BALANCED"}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Planning Sub-Tabs -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="tabBtn_production" type="button" onclick="switchPlanningTab('production')" class="${gameState.activeTab === "production" ? "retro-btn px-4 py-2 text-xs bg-amber-400 text-[#040711]" : "retro-btn px-4 py-2 text-xs bg-[#131b31] text-slate-300 hover:text-white"}">
+              1. PRODUCTION &amp; COSTS
+            </button>
+            <button id="tabBtn_customers" type="button" onclick="switchPlanningTab('customers')" class="${gameState.activeTab === "customers" ? "retro-btn px-4 py-2 text-xs bg-amber-400 text-[#040711]" : "retro-btn px-4 py-2 text-xs bg-[#131b31] text-slate-300 hover:text-white"}">
+              2. CUSTOMERS &amp; PRICING
+            </button>
+            <button id="tabBtn_hr" type="button" onclick="switchPlanningTab('hr')" class="${gameState.activeTab === "hr" ? "retro-btn px-4 py-2 text-xs bg-amber-400 text-[#040711]" : "retro-btn px-4 py-2 text-xs bg-[#131b31] text-slate-300 hover:text-white"}">
+              3. HR &amp; PLANT STAFFING ${unassigned < 0 ? "(!)" : ""}
+            </button>
+          </div>
+
+          <!-- TAB 1: PRODUCTION & MATERIAL UNIT COSTS -->
+          <div id="tabPanel_production" class="${gameState.activeTab === "production" ? "" : "hidden"} space-y-5">
+            <!-- Adjustable Material Unit Costs -->
+            <div class="retro-card p-5 space-y-4">
+              <div>
+                <h3 class="retro-font text-xs text-amber-300">MATERIAL UNIT COSTS &amp; BASE QUALITY</h3>
+                <p class="text-xs text-slate-400 mt-1">
+                  Starting from $0.25/label (Paper -75%, Film -95%, Specialty -125%, Durables -175%), every +$0.01/label raises base Quality by +1%.
+                </p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                ${MATERIALS.map((m) => {
+                  const baseCost = team.unitCosts[m];
+                  const effCost = getEffectiveUnitCost(team, m);
+                  const qMod = getMaterialBaseQualityModifier(team, m);
+                  return `
+                    <div class="retro-inset p-3.5 space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-white">${MATERIAL_LABELS[m]}</span>
+                        <span id="matUnitCostQMod_${m}" class="text-[10px] font-bold px-2 py-0.5 rounded border ${qMod >= 0 ? "bg-emerald-950 text-emerald-300 border-emerald-500" : "bg-amber-950 text-amber-300 border-amber-500"}">
+                          Q ${qMod >= 0 ? "+" : ""}${qMod}%
+                        </span>
+                      </div>
+                      <div class="flex items-center justify-between gap-2 text-xs text-slate-300">
+                        <div class="flex items-center gap-1">
+                          <span>BASE:</span>
+                          <span class="font-bold text-cyan-300">$</span>
+                          <input
+                            id="unitCostInput_${m}"
+                            type="number"
+                            min="${MIN_UNIT_COST}"
+                            max="${MAX_UNIT_COST}"
+                            step="0.01"
+                            value="${baseCost.toFixed(2)}"
+                            oninput="setUnitCostValue('${m}', this.value, 'input')"
+                            onchange="setUnitCostValue('${m}', this.value, 'both')"
+                            class="retro-input w-20 px-1.5 py-0.5 text-xs font-bold text-right text-cyan-300"
+                          />
+                        </div>
+                        <span>EFF: <strong id="matUnitCostEff_${m}" class="text-amber-300">$${effCost.toFixed(2)}</strong></span>
+                      </div>
+                      <input
+                        id="unitCostSlider_${m}"
+                        type="range"
+                        min="${MIN_UNIT_COST}"
+                        max="${MAX_UNIT_COST}"
+                        step="0.01"
+                        value="${baseCost}"
+                        oninput="setUnitCostValue('${m}', this.value, 'slider')"
+                        class="w-full cs-slider"
+                      />
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- 5 ASEAN Sites Production Sliders (Total Capped at 100% of Site Active Capacity) -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              ${SITES.map((s) => {
+                normalizeSiteProductionPlan(team, s.id);
+                const cap = getSiteMaxCapacity(team, s.id);
+                const staff = team.siteManpower[s.id] || 0;
+                const usedPct = getSiteTotalPct(team, s.id);
+                const usedUnits = Math.round((usedPct / 100) * cap);
+                const spareUnits = Math.max(0, cap - usedUnits);
+                const sparePct = Math.max(0, 100 - usedPct);
+
+                return `
+                  <div class="retro-card p-4 space-y-3">
+                    <div class="flex items-start justify-between gap-2 border-b border-[#243352] pb-2.5">
+                      <div>
+                        <h4 class="retro-font text-sm text-amber-300">${s.name}</h4>
+                        <div class="text-[11px] text-slate-300 mt-0.5">
+                          STAFF: <strong class="text-white">${staff}</strong> • ACTIVE CAP: <strong class="text-cyan-300">${formatNumber(cap)}</strong> / MAX <strong class="text-amber-300">${formatNumber(s.maxCapacity)}</strong>
+                        </div>
+                      </div>
+                      <span class="text-[10px] font-bold px-2 py-1 rounded bg-[#090e1c] border border-[#33476b] text-cyan-300 shrink-0">
+                        ${formatNumber(salEff.capacityPerPerson)}/staff
+                      </span>
+                    </div>
+
+                    <!-- Site Total Utilization Bar -->
+                    <div class="space-y-1">
+                      <div class="w-full h-3 bg-[#090e1c] border border-[#33476b] rounded-sm overflow-hidden">
+                        <div id="siteUtilBar_${s.id}" class="h-full transition-all duration-150 ${usedPct >= 100 ? "bg-amber-400" : "bg-cyan-400"}" style="width: ${clamp(usedPct, 0, 100)}%"></div>
+                      </div>
+                      <div id="siteUtilText_${s.id}" class="text-[10px] font-bold text-slate-300">
+                        USED: ${formatNumber(usedUnits)} (${usedPct}%) • SPARE: ${formatNumber(spareUnits)} (${sparePct}%)
+                      </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                      ${MATERIALS.map((m) => {
+                        const pct = clamp(Number(team.productionPlan[s.id][m]) || 0, 0, 100);
+                        const units = Math.round((pct / 100) * cap);
+                        return `
+                          <div>
+                            <div class="flex justify-between text-xs mb-1">
+                              <span class="font-bold text-slate-200">${MATERIAL_LABELS[m]}</span>
+                              <span class="text-slate-300">
+                                <strong id="sitePct_${s.id}_${m}" class="text-amber-300">${pct}%</strong> • <span id="siteUnits_${s.id}_${m}" class="text-cyan-300">${formatNumber(units)} lbl</span>
+                              </span>
+                            </div>
+                            <input
+                              id="siteSlider_${s.id}_${m}"
+                              type="range"
+                              min="0"
+                              max="100"
+                              step="1"
+                              value="${pct}"
+                              oninput="setProductionPct('${s.id}', '${m}', this.value)"
+                              class="w-full cs-slider"
+                            />
+                          </div>
+                        `;
+                      }).join("")}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- TAB 2: CUSTOMERS, QUALITY, SERVICE & PRICING (WITH TYPED INPUTS + SUMMED PRICE DELTAS) -->
+          <div id="tabPanel_customers" class="${gameState.activeTab === "customers" ? "" : "hidden"} space-y-4">
+            ${gameState.turn === 1 ? `
+              <div class="retro-card p-3.5 border-2 border-cyan-400 bg-cyan-950/30 flex items-center justify-between gap-3">
+                <div class="text-xs text-cyan-200">
+                  <span class="retro-font text-[10px] px-2 py-0.5 rounded bg-cyan-400 text-[#040711] mr-2">TURN 1 GRACE</span>
+                  One-time <strong>Price Hike (-10%)</strong>, <strong>Quality Loss (-5%)</strong>, and <strong>Service Loss (-5%)</strong> share penalties are deactivated on Turn 1 so you can freely establish your starting strategy.
+                </div>
+              </div>
+            ` : ""}
+            ${CUSTOMER_ORDER.map((cId) => {
+              const cust = CUSTOMERS[cId];
+              const share = team.shares[cId] || 0;
+              const deltaInfo = getCustomerProjectedShareDelta(team, cId);
+              const activeMats = MATERIALS.filter((m) => cust.demandAt100[m] > 0);
+
+              return `
+                <div class="retro-card p-5 space-y-4">
+                  <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#243352] pb-3">
+                    <div>
+                      <div class="flex items-center gap-2.5 flex-wrap">
+                        <h4 class="retro-font text-base text-amber-300">${cust.name}</h4>
+                        <span class="retro-font text-[10px] px-2.5 py-1 rounded bg-cyan-950 text-cyan-300 border border-cyan-500">
+                          SHARE: ${share}%
+                        </span>
+                        <span class="cs-tooltip-wrap">
+                          <button type="button" class="cs-tooltip-btn" aria-label="${cust.name} 0% share targets">? 0% TARGETS</button>
+                          <div id="custSummaryTip_${cId}" class="cs-tooltip-box cs-tip-left">${buildCustomerNeutralSummaryHtml(team, cId)}</div>
+                        </span>
+                        <span id="custPriceSum_${cId}" class="text-[11px] font-bold px-2 py-0.5 rounded bg-[#090e1c] border border-[#33476b] text-slate-200">
+                          PRICE SUM: ${deltaInfo.summedPriceDelta > 0 ? "+" : ""}${deltaInfo.summedPriceDelta}%${deltaInfo.priceHikeInstant < 0 ? " (-10% HIKE)" : ""}
+                        </span>
+                      </div>
+                      <p class="text-xs text-slate-400 mt-1">${cust.tagline}</p>
+                    </div>
+                    <span id="custDelta_${cId}" class="retro-font text-[10px] px-2.5 py-1 rounded border ${
+                      deltaInfo.totalDelta > 0
+                        ? "bg-emerald-950 text-emerald-300 border-emerald-500"
+                        : deltaInfo.totalDelta < 0
+                          ? "bg-rose-950 text-rose-300 border-rose-500"
+                          : "bg-slate-800 text-slate-300 border-slate-600"
+                    }">
+                      ${deltaInfo.totalDelta > 0 ? "+" : ""}${deltaInfo.totalDelta}% SHARE/TURN
+                    </span>
+                  </div>
+
+                  <!-- Quality & Service Uncapped Direct Number Inputs -->
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="retro-inset p-3.5 space-y-2">
+                      <div class="flex items-center justify-between text-xs gap-2">
+                        <span id="custQText_${cId}" class="font-bold text-white">QUALITY: <strong class="text-cyan-300">${deltaInfo.qVal}%</strong> <span class="text-slate-400">(${deltaInfo.qDelta >= 0 ? "+" : ""}${deltaInfo.qDelta}%${deltaInfo.qDropInstant < 0 ? `, ${deltaInfo.qDropInstant}% DROP` : ""})</span></span>
+                        <div class="flex items-center gap-1.5">
+                          <label class="text-[11px] text-slate-400">STAFF (UNCAPPED)</label>
+                          <span class="cs-tooltip-wrap">
+                            <button type="button" class="cs-tooltip-btn" aria-label="${cust.name} quality neutral target">?</button>
+                            <div id="custQualTip_${cId}" class="cs-tooltip-box cs-tip-right">${buildQSTooltipHtml(team, cId, "quality")}</div>
+                          </span>
+                        </div>
+                      </div>
+                      <input
+                        type="number"
+                        min="0"
+                        value="${team.qualityManpower[cId] || 0}"
+                        onchange="setCustomerQSManpower('quality', '${cId}', this.value)"
+                        class="retro-input w-full px-3 py-1.5 text-sm font-bold"
+                      />
+                    </div>
+
+                    <div class="retro-inset p-3.5 space-y-2">
+                      <div class="flex items-center justify-between text-xs gap-2">
+                        <span class="font-bold text-white">SERVICE: <strong class="text-emerald-300">${deltaInfo.sVal}%</strong> <span class="text-slate-400">(${deltaInfo.sDelta >= 0 ? "+" : ""}${deltaInfo.sDelta}%${deltaInfo.sDropInstant < 0 ? `, ${deltaInfo.sDropInstant}% DROP` : ""})</span></span>
+                        <div class="flex items-center gap-1.5">
+                          <label class="text-[11px] text-slate-400">STAFF (UNCAPPED)</label>
+                          <span class="cs-tooltip-wrap">
+                            <button type="button" class="cs-tooltip-btn" aria-label="${cust.name} service neutral target">?</button>
+                            <div id="custServTip_${cId}" class="cs-tooltip-box cs-tip-right">${buildQSTooltipHtml(team, cId, "service")}</div>
+                          </span>
+                        </div>
+                      </div>
+                      <input
+                        type="number"
+                        min="0"
+                        value="${team.serviceManpower[cId] || 0}"
+                        onchange="setCustomerQSManpower('service', '${cId}', this.value)"
+                        class="retro-input w-full px-3 py-1.5 text-sm font-bold"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Price Controls: Slider + Direct Typed Input ($0.00 - $5.00) -->
+                  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    ${activeMats.map((m) => {
+                      const priceVal = Number(team.prices[cId][m]) || 0;
+                      const pDelta = getPriceShareDelta(cId, m, priceVal);
+                      const neutralPrice = getNeutralPriceThreshold(cId, m);
+                      const at100 = cust.demandAt100[m];
+                      const curNeed = Math.round(at100 * (share / 100));
+                      return `
+                        <div class="retro-inset p-3 space-y-2">
+                          <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-1.5">
+                              <span class="text-xs font-bold text-white">${MATERIAL_LABELS[m]}</span>
+                              <span class="cs-tooltip-wrap">
+                                <button type="button" class="cs-tooltip-btn" aria-label="${cust.name} ${MATERIAL_LABELS[m]} 0% neutral price">?</button>
+                                <div class="cs-tooltip-box cs-tip-left">
+                                  <div class="retro-font text-[10px] text-amber-300 mb-1">0% NEUTRAL PRICE</div>
+                                  <div>Max price for 0% share: <strong class="text-cyan-300">$${neutralPrice.toFixed(2)}/lbl</strong></div>
+                                  <div class="text-[10px] text-slate-300 mt-1">Lower prices gain share; prices above $${neutralPrice.toFixed(2)} lose share.</div>
+                                </div>
+                              </span>
+                            </div>
+                            <div class="flex items-center gap-1">
+                              <span class="text-xs font-bold text-amber-300">$</span>
+                              <input
+                                id="custPriceInput_${cId}_${m}"
+                                type="number"
+                                min="0"
+                                max="5"
+                                step="0.01"
+                                value="${priceVal.toFixed(2)}"
+                                oninput="setCustomerPrice('${cId}', '${m}', this.value, 'input')"
+                                onchange="setCustomerPrice('${cId}', '${m}', this.value, 'both')"
+                                class="retro-input w-20 px-1.5 py-0.5 text-xs font-bold text-right text-amber-300"
+                              />
+                            </div>
+                          </div>
+                          <input
+                            id="custPriceSlider_${cId}_${m}"
+                            type="range"
+                            min="0"
+                            max="5"
+                            step="0.01"
+                            value="${priceVal}"
+                            oninput="setCustomerPrice('${cId}', '${m}', this.value, 'slider')"
+                            class="w-full cs-slider"
+                          />
+                          <div class="flex justify-between text-[11px] text-slate-400">
+                            <span>NEED: <strong class="text-slate-200">${formatNumber(curNeed)}</strong></span>
+                            <span>Δ: <strong id="custPriceDelta_${cId}_${m}" class="${pDelta > 0 ? "text-emerald-400" : pDelta < 0 ? "text-rose-400" : "text-slate-300"}">${pDelta > 0 ? "+" : ""}${pDelta}%</strong></span>
+                          </div>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+
+          <!-- TAB 3: HR, SALARY & PLANT STAFFING -->
+          <div id="tabPanel_hr" class="${gameState.activeTab === "hr" ? "" : "hidden"} space-y-4">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="retro-card p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <h3 class="retro-font text-xs text-amber-300">MANPOWER POOL &amp; SALARY</h3>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded bg-[#090e1c] border border-[#33476b] text-cyan-300">
+                    POOL: ${formatNumber(team.manpower)} • FREE: ${formatNumber(unassigned)}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div class="retro-inset p-3 space-y-2">
+                    <label for="turnHireInput" class="block text-xs font-bold text-cyan-300">Add Staff (${formatMoney(HIRE_MANPOWER_COST)}/ea)</label>
+                    <div class="flex gap-2">
+                      <input id="turnHireInput" type="number" min="1" value="15" class="retro-input w-full px-2.5 py-1.5 text-sm" />
+                      <button type="button" onclick="hireManpowerImmediate(document.getElementById('turnHireInput').value)" class="retro-btn px-3 py-1.5 text-[10px] bg-cyan-400 text-[#040711]">
+                        ADD
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="retro-inset p-3 space-y-2">
+                    <label for="turnCutInput" class="block text-xs font-bold text-rose-300">Remove Staff (${formatMoney(REDUCE_MANPOWER_COST)}/ea)</label>
+                    <div class="flex gap-2">
+                      <input id="turnCutInput" type="number" min="1" value="10" class="retro-input w-full px-2.5 py-1.5 text-sm" />
+                      <button type="button" onclick="reduceManpowerImmediate(document.getElementById('turnCutInput').value)" class="retro-btn px-3 py-1.5 text-[10px] bg-rose-500 text-white">
+                        CUT
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2">
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <label for="turnSalarySlider" class="text-slate-300">Manpower Salary ($0 – $10,000 / turn)</label>
+                    <span class="text-amber-300">${formatMoney(team.salary)} / staff</span>
+                  </div>
+                  <input
+                    id="turnSalarySlider"
+                    type="range"
+                    min="${MIN_SALARY}"
+                    max="${MAX_SALARY}"
+                    step="100"
+                    value="${team.salary}"
+                    oninput="setSalaryValue(this.value)"
+                    class="w-full cs-slider"
+                  />
+                  <div class="text-xs text-slate-300 mt-2">
+                    Output/staff: <strong class="text-cyan-300">${formatNumber(salEff.capacityPerPerson)}</strong> labels/turn • Salary Q/S Bonus: <strong class="text-emerald-300">+${salEff.qsSalaryBonus}%</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="retro-card p-5 space-y-3">
+                <div class="flex items-center justify-between">
+                  <h3 class="retro-font text-xs text-cyan-300">SITE MANPOWER ASSIGNMENT</h3>
+                  <button type="button" onclick="distributeEvenly('sites', ${team.manpower})" class="retro-btn text-[10px] px-2.5 py-1 bg-slate-800 text-amber-300">
+                    EVEN SPLIT
+                  </button>
+                </div>
+                ${SITES.map((s) => `
+                  <div class="retro-inset flex items-center justify-between gap-3 p-2.5">
+                    <div>
+                      <div class="text-xs font-bold text-white">${s.name}</div>
+                      <div class="text-[11px] text-cyan-300">Active: ${formatNumber(getSiteMaxCapacity(team, s.id))} / Max ${formatNumber(s.maxCapacity)}</div>
+                    </div>
+                    <input
+                      type="number"
+                      min="0"
+                      value="${team.siteManpower[s.id] || 0}"
+                      onchange="setSiteManpowerValue('${s.id}', this.value)"
+                      class="retro-input w-24 px-2 py-1 text-sm font-bold text-right"
+                    />
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTurnSummaryView() {
+      const sorted = getSortedTeams();
+      const leader = sorted[0];
+      const isFinalTurn = gameState.turn >= TOTAL_TURNS;
+
+      return `
+        <div class="space-y-6">
+          <div class="retro-card p-6 border-2 border-amber-400 bg-gradient-to-r from-[#131c38] via-[#182447] to-[#0f263b] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="retro-font text-xs px-3 py-1 rounded bg-amber-400 text-[#040711]">
+                  END OF TURN ${gameState.turn} OF ${TOTAL_TURNS}
+                </span>
+                <span class="retro-font text-xs px-3 py-1 rounded bg-cyan-950 text-cyan-300 border border-cyan-400">
+                  CURRENT RANKING
+                </span>
+              </div>
+              <h2 class="retro-font text-xl sm:text-2xl text-white">
+                ${leader ? `#1 LEADER: ${escapeHtml(leader.name)}` : "TURN COMPLETE"}
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300">
+                ${leader ? `Leading with <strong class="text-cyan-300">${formatNumber(leader.score)} PTS</strong> and <strong class="text-emerald-300">${formatMoney(leader.cash)}</strong> cash.` : ""}
+              </p>
+            </div>
+
+            ${netState.role === "client" ? `
+              <span class="retro-font text-xs px-4 py-3 rounded bg-cyan-950 text-cyan-300 border-2 border-cyan-400 shrink-0">
+                WAITING FOR HOST TO ADVANCE...
+              </span>
+            ` : `
+              <button type="button" onclick="proceedFromTurnSummary()" class="retro-btn px-6 py-3.5 text-xs sm:text-sm bg-emerald-400 text-[#040711] shrink-0">
+                ${isFinalTurn ? "VIEW FINAL CHAMPIONSHIP RESULTS >>" : `NEXT: EVENT PROBABILITY COUNTER (TURN ${gameState.turn + 1}) >>`}
+              </button>
+            `}
+          </div>
+
+          <div class="retro-card p-5 overflow-x-auto border-2 border-cyan-500/60">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <h3 class="retro-font text-sm text-amber-300">TURN ${gameState.turn} STANDINGS (${sorted.length} TEAMS)</h3>
+              <span class="text-xs font-bold text-slate-300">
+                Scoring: $1 Revenue = 1 PT • $1 Profit = 10 PTS
+              </span>
+            </div>
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b-2 border-[#33476b] text-[11px] uppercase text-amber-300">
+                  <th class="py-2.5 pr-3">Rank</th>
+                  <th class="py-2.5 px-3">Company</th>
+                  <th class="py-2.5 px-3">Type</th>
+                  <th class="py-2.5 px-3 text-right">Turn Revenue</th>
+                  <th class="py-2.5 px-3 text-right">Turn Profit</th>
+                  <th class="py-2.5 px-3 text-right">Turn Points</th>
+                  <th class="py-2.5 px-3 text-right">Total Score</th>
+                  <th class="py-2.5 pl-3 text-right">Cash Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sorted.map((t, idx) => {
+                  const lastHist = t.history[t.history.length - 1] || { revenue: 0, profit: 0, turnPoints: 0 };
+                  const rankColor = idx === 0
+                    ? "bg-amber-400 text-[#040711]"
+                    : idx === 1
+                      ? "bg-slate-300 text-[#040711]"
+                      : idx === 2
+                        ? "bg-amber-700 text-white"
+                        : "bg-[#090e1c] text-amber-300 border border-[#33476b]";
+                  return `
+                    <tr class="border-b border-[#1d2b47] ${idx === 0 ? "bg-amber-400/10 font-bold" : "hover:bg-[#192440]/60"}">
+                      <td class="py-3 pr-3">
+                        <span class="retro-font text-xs px-2 py-1 rounded ${rankColor}">#${idx + 1}</span>
+                      </td>
+                      <td class="py-3 px-3 text-white font-bold">${escapeHtml(t.name)}</td>
+                      <td class="py-3 px-3 text-xs text-slate-400">${t.isAI ? "AI" : "HUMAN"}</td>
+                      <td class="py-3 px-3 text-right text-cyan-300">${formatMoney(lastHist.revenue)}</td>
+                      <td class="py-3 px-3 text-right font-bold ${lastHist.profit >= 0 ? "text-emerald-400" : "text-rose-400"}">${formatMoney(lastHist.profit)}</td>
+                      <td class="py-3 px-3 text-right text-amber-300 font-bold">${lastHist.turnPoints >= 0 ? "+" : ""}${formatNumber(lastHist.turnPoints)}</td>
+                      <td class="py-3 px-3 text-right text-base font-bold text-white">${formatNumber(t.score)} PTS</td>
+                      <td class="py-3 pl-3 text-right text-emerald-300">${formatMoney(t.cash)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEventSpinView() {
+      const isResolved = gameState.eventSpinState === "resolved" && gameState.lastEvent;
+      const shownProb = isResolved ? gameState.lastEvent.probUsed : gameState.eventProb;
+
+      return `
+        <div class="max-w-3xl mx-auto space-y-6 py-4">
+          <div class="retro-card p-6 sm:p-8 border-2 ${isResolved ? (gameState.lastEvent.triggered ? "border-amber-400" : "border-cyan-400") : "border-amber-400"} space-y-6 text-center">
+            <div class="flex items-center justify-center gap-2 flex-wrap">
+              <span class="retro-font text-xs px-3 py-1 rounded bg-amber-400 text-[#040711]">
+                PRE-TURN ${gameState.turn} OF ${TOTAL_TURNS}
+              </span>
+              <span class="retro-font text-xs px-3 py-1 rounded bg-cyan-950 text-cyan-300 border border-cyan-400">
+                RANDOM EVENT PROBABILITY COUNTER
+              </span>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="retro-font text-xl sm:text-2xl text-white">
+                ${isResolved ? (gameState.lastEvent.triggered ? "MARKET SHOCK TRIGGERED!" : "NO DISRUPTION THIS TURN") : "SPIN THE PROBABILITY COUNTER"}
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
+                Starts at 10%. Every quiet turn adds +15% to the counter. When an event hits, the counter resets back to 10%.
+              </p>
+            </div>
+
+            <!-- Big Digital Probability Gauge & Roll Box -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
+              <div class="retro-inset p-5 border-2 border-amber-400/70 space-y-3">
+                <div class="retro-font text-[11px] text-amber-300">TRIGGER THRESHOLD</div>
+                <div class="retro-font text-4xl sm:text-5xl text-amber-300">${shownProb}%</div>
+                <div class="w-full h-4 bg-[#090e1c] border-2 border-[#33476b] rounded-sm overflow-hidden">
+                  <div class="h-full bg-amber-400 transition-all duration-300" style="width: ${clamp(shownProb, 0, 100)}%"></div>
+                </div>
+                <div class="text-[11px] text-slate-400">
+                  Any roll from <strong class="text-white">00</strong> to <strong class="text-amber-300">${String(Math.max(0, shownProb - 1)).padStart(2, "0")}</strong> triggers a random event.
+                </div>
+              </div>
+
+              <div class="retro-inset p-5 border-2 ${isResolved ? (gameState.lastEvent.triggered ? "border-rose-400 bg-rose-950/30" : "border-emerald-400 bg-emerald-950/20") : "border-cyan-500/70"} flex flex-col items-center justify-center space-y-2">
+                <div class="retro-font text-[11px] text-cyan-300">COUNTER ROLL (00–99)</div>
+                <div id="spinRollNumber" class="retro-font text-5xl sm:text-6xl ${isResolved ? (gameState.lastEvent.triggered ? "text-amber-300" : "text-emerald-300") : "text-white"}">
+                  ${isResolved ? String(gameState.lastEvent.roll).padStart(2, "0") : "--"}
+                </div>
+                <div class="text-xs font-bold ${isResolved ? (gameState.lastEvent.triggered ? "text-amber-300" : "text-emerald-300") : "text-slate-400"}">
+                  ${isResolved ? (gameState.lastEvent.triggered ? `HIT! (${gameState.lastEvent.roll} < ${shownProb})` : `SAFE (${gameState.lastEvent.roll} ≥ ${shownProb})`) : "AWAITING SPIN"}
+                </div>
+              </div>
+            </div>
+
+            ${isResolved ? `
+              <!-- Prominent Effect Card -->
+              <div class="retro-inset p-5 text-left border-2 ${gameState.lastEvent.triggered ? "border-amber-400 bg-amber-950/40" : "border-cyan-400 bg-cyan-950/30"} space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                  <span class="retro-font text-xs ${gameState.lastEvent.triggered ? "text-amber-300" : "text-cyan-300"}">
+                    TURN ${gameState.turn} EFFECT
+                  </span>
+                  <span class="retro-font text-[11px] px-2.5 py-1 rounded bg-[#090e1c] border border-amber-400/70 text-amber-300">
+                    NEXT TURN ODDS: ${gameState.eventProb}%
+                  </span>
+                </div>
+                <div class="retro-font text-base sm:text-lg text-white">${escapeHtml(gameState.lastEvent.title)}</div>
+                <p class="text-sm text-slate-200 leading-relaxed">${escapeHtml(gameState.lastEvent.effectText)}</p>
+              </div>
+
+              <div class="pt-2">
+                ${netState.role === "client" ? `
+                  <span class="inline-block retro-font text-xs px-5 py-3 rounded bg-cyan-950 text-cyan-300 border-2 border-cyan-400">
+                    WAITING FOR HOST TO START TURN ${gameState.turn}...
+                  </span>
+                ` : `
+                  <button type="button" onclick="beginTurnAfterEventSpin()" class="retro-btn px-8 py-3.5 text-sm bg-emerald-400 text-[#040711]">
+                    BEGIN TURN ${gameState.turn} PLANNING &gt;&gt;
+                  </button>
+                `}
+              </div>
+            ` : `
+              <div class="pt-2">
+                ${netState.role === "client" ? `
+                  <span class="inline-block retro-font text-xs px-5 py-3 rounded bg-amber-950 text-amber-300 border-2 border-amber-400">
+                    WAITING FOR HOST TO SPIN PROBABILITY COUNTER...
+                  </span>
+                ` : `
+                  <button id="spinEventBtn" type="button" onclick="triggerEventSpinAnimation()" class="retro-btn px-8 py-4 text-sm bg-amber-400 text-[#040711]">
+                    SPIN PROBABILITY COUNTER (${gameState.eventProb}%) &gt;&gt;
+                  </button>
+                `}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFinishedChartSVG(team) {
+      if (!team || !team.history.length) return "";
+      const hist = team.history;
+      const maxVal = Math.max(
+        1,
+        ...hist.map((h) => Math.max(Math.abs(h.revenue), Math.abs(h.profit)))
+      );
+
+      const width = 760;
+      const height = 260;
+      const padLeft = 72;
+      const padRight = 24;
+      const padTop = 24;
+      const padBottom = 38;
+      const chartW = width - padLeft - padRight;
+      const chartH = height - padTop - padBottom;
+      const zeroY = padTop + chartH * 0.72;
+      const posScale = (chartH * 0.70) / maxVal;
+      const negScale = (chartH * 0.25) / maxVal;
+      const groupW = chartW / Math.max(1, hist.length);
+      const barW = Math.max(8, Math.min(20, groupW * 0.34));
+
+      const barsSvg = hist.map((h, idx) => {
+        const cx = padLeft + idx * groupW + groupW / 2;
+        const revH = Math.max(2, Math.abs(h.revenue) * posScale);
+        const revY = zeroY - revH;
+
+        const profPositive = h.profit >= 0;
+        const profH = Math.max(2, Math.abs(h.profit) * (profPositive ? posScale : negScale));
+        const profY = profPositive ? zeroY - profH : zeroY;
+
+        return `
+          <g>
+            <rect x="${(cx - barW - 2).toFixed(1)}" y="${revY.toFixed(1)}" width="${barW.toFixed(1)}" height="${revH.toFixed(1)}" fill="#22d3ee" stroke="#040711" stroke-width="1.5">
+              <title>Turn ${h.turn} Revenue: ${formatMoney(h.revenue)}</title>
+            </rect>
+            <rect x="${(cx + 2).toFixed(1)}" y="${profY.toFixed(1)}" width="${barW.toFixed(1)}" height="${profH.toFixed(1)}" fill="${profPositive ? "#34d399" : "#fb7185"}" stroke="#040711" stroke-width="1.5">
+              <title>Turn ${h.turn} Profit: ${formatMoney(h.profit)}</title>
+            </rect>
+            <text x="${cx.toFixed(1)}" y="${height - 12}" text-anchor="middle" fill="#94a3b8" font-size="11" font-family="IBM Plex Mono, monospace">T${h.turn}</text>
+          </g>
+        `;
+      }).join("");
+
+      return `
+        <div class="retro-card p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="retro-font text-xs text-amber-300">12-TURN REVENUE &amp; PROFIT CHART (${escapeHtml(team.name)})</h3>
+            <div class="flex items-center gap-4 text-[11px] font-bold">
+              <span class="flex items-center gap-1.5 text-cyan-300"><span class="inline-block w-3 h-3 bg-cyan-400 border border-[#040711]"></span>REVENUE</span>
+              <span class="flex items-center gap-1.5 text-emerald-300"><span class="inline-block w-3 h-3 bg-emerald-400 border border-[#040711]"></span>PROFIT (+)</span>
+              <span class="flex items-center gap-1.5 text-rose-300"><span class="inline-block w-3 h-3 bg-rose-400 border border-[#040711]"></span>LOSS (-)</span>
+            </div>
+          </div>
+          <div class="retro-inset p-3 overflow-x-auto">
+            <svg viewBox="0 0 ${width} ${height}" class="w-full h-auto min-w-[520px]">
+              <line x1="${padLeft}" y1="${padTop}" x2="${padLeft}" y2="${height - padBottom}" stroke="#33476b" stroke-width="2" />
+              <line x1="${padLeft}" y1="${zeroY.toFixed(1)}" x2="${width - padRight}" y2="${zeroY.toFixed(1)}" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" />
+              <text x="${padLeft - 8}" y="${padTop + 10}" text-anchor="end" fill="#94a3b8" font-size="10" font-family="Aktifo A, IBM Plex Mono, monospace">${formatMoney(maxVal)}</text>
+              <text x="${padLeft - 8}" y="${(zeroY + 4).toFixed(1)}" text-anchor="end" fill="#cbd5e1" font-size="10" font-family="Aktifo A, IBM Plex Mono, monospace">$0</text>
+              ${barsSvg}
+            </svg>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFinishedView() {
+      const sorted = getSortedTeams();
+      const winner = sorted[0];
+
+      return `
+        <div class="space-y-6">
+          <div class="retro-card p-6 border-emerald-400 bg-gradient-to-r from-[#0d1c2e] to-[#0f2c24] flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+              <span class="retro-font text-[10px] px-2.5 py-1 rounded bg-emerald-400 text-[#040711]">
+                12 TURNS COMPLETED
+              </span>
+              <h2 class="retro-font text-xl sm:text-2xl text-amber-300 mt-3">
+                ${winner ? `${escapeHtml(winner.name)} WINS COAT & SLIT!` : "SIMULATION COMPLETE"}
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-200 mt-1.5">
+                FINAL SCORE: <strong class="text-cyan-300">${winner ? formatNumber(winner.score) : 0} PTS</strong> • FINAL CASH: <strong class="text-emerald-300">${winner ? formatMoney(winner.cash) : "$0"}</strong>
+              </p>
+            </div>
+            ${netState.role === "client" ? `
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <span class="retro-font text-[10px] px-3 py-2 rounded bg-cyan-950 text-cyan-300 border border-cyan-400">
+                  WAITING FOR HOST REMATCH...
+                </span>
+                <button type="button" onclick="leaveOnlineRoom()" class="retro-btn px-4 py-2 text-xs bg-rose-500 text-white">
+                  LEAVE ROOM
+                </button>
+              </div>
+            ` : `
+              <button type="button" onclick="returnToSetupConfirm()" class="retro-btn px-5 py-2.5 text-xs bg-amber-400 text-[#040711] shrink-0">
+                ${netState.role === "host" ? "RETURN ROOM TO LOBBY" : "PLAY AGAIN"}
+              </button>
+            `}
+          </div>
+
+          ${winner ? renderFinishedChartSVG(winner) : ""}
+
+          <div class="retro-card p-5 overflow-x-auto">
+            <h3 class="retro-font text-xs text-amber-300 mb-3">FINAL STANDINGS (${sorted.length} TEAMS)</h3>
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b-2 border-[#243352] text-[11px] uppercase text-slate-400">
+                  <th class="py-2 pr-3">Rank</th>
+                  <th class="py-2 px-3">Company</th>
+                  <th class="py-2 px-3">Type</th>
+                  <th class="py-2 px-3 text-right">Final Score</th>
+                  <th class="py-2 px-3 text-right">Final Cash</th>
+                  <th class="py-2 pl-3 text-right">Last Turn Profit</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${sorted.map((t, idx) => {
+                  const lastHist = t.history[t.history.length - 1];
+                  return `
+                    <tr class="border-b border-[#1d2b47] ${idx === 0 ? "bg-emerald-950/40 font-bold" : ""}">
+                      <td class="py-2.5 pr-3 retro-font text-amber-400">#${idx + 1}</td>
+                      <td class="py-2.5 px-3 text-white">${escapeHtml(t.name)}</td>
+                      <td class="py-2.5 px-3 text-xs text-slate-400">${t.isAI ? "AI" : "HUMAN"}</td>
+                      <td class="py-2.5 px-3 text-right font-bold text-cyan-300">${formatNumber(t.score)} PTS</td>
+                      <td class="py-2.5 px-3 text-right text-slate-200">${formatMoney(t.cash)}</td>
+                      <td class="py-2.5 pl-3 text-right ${(lastHist?.profit || 0) >= 0 ? "text-emerald-400" : "text-rose-400"}">${formatMoney(lastHist?.profit || 0)}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderApp() {
+      updateHeaderAndLeaderboard();
+      const root = document.getElementById("appRoot");
+      if (!root) return;
+
+      if (gameState.phase === "setup") {
+        root.innerHTML = renderSetupView();
+        if (netState.role !== "client") {
+          renderSetupRosterRows(gameState.draftRoster);
+        }
+      } else if (gameState.phase === "prealloc") {
+        const team = gameState.teams[gameState.activeTeamIndex];
+        root.innerHTML = renderPreAllocView(team);
+      } else if (gameState.phase === "turn") {
+        const team = gameState.teams[gameState.activeTeamIndex];
+        root.innerHTML = renderTurnView(team);
+      } else if (gameState.phase === "turnSummary") {
+        root.innerHTML = renderTurnSummaryView();
+      } else if (gameState.phase === "eventSpin") {
+        root.innerHTML = renderEventSpinView();
+      } else if (gameState.phase === "finished") {
+        root.innerHTML = renderFinishedView();
+      }
+    }
+
+    // Boot cleanly on load
+    window.addEventListener("DOMContentLoaded", () => {
+      initBroadcastSync();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
